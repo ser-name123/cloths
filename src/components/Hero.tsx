@@ -106,6 +106,36 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       highlights: ['School & PE Uniforms', 'Full-Color Sublimation', 'Promotional Gifts'],
       link: '#gifting',
     },
+    {
+      id: 'healthcare',
+      number: '05',
+      category: 'HEALTHCARE & CLINICAL',
+      verticalTitle: 'Healthcare & Scrubs',
+      title: 'Antimicrobial Medical Scrubs, Lab Coats & Clinic Wear',
+      subtitle: '4-Way Stretch • Breathable • Fluid-Resistant',
+      description: 'Engineered for doctors, nurses, and clinics across the UAE & GCC — soft 4-way stretch antimicrobial fabrics that stay crisp, comfortable, and colorfast through industrial laundering.',
+      image: '/images/efzee/health-1.png',
+      badge: 'Antimicrobial & ISO Certified',
+      tint: 'bg-[#0f1f28]/75',
+      categoryKey: 'healthcare',
+      highlights: ['4-Way Stretch Scrubs', 'Custom Embroidered Coats', 'Express Clinic Restock'],
+      link: '#industries',
+    },
+    {
+      id: 'sportswear',
+      number: '06',
+      category: 'SPORTS & DESIGN STUDIO',
+      verticalTitle: 'Sports & Jerseys',
+      title: 'Custom Sublimation Jerseys & Live 3D Design Studio',
+      subtitle: 'Dri-Fit Micro-Mesh • Unlimited Colors • No Minimums',
+      description: 'Design team jerseys, corporate marathon tees, and branded activewear online with our live Design Studio — featuring zero-fade full sublimation, DTF prints, and rapid 48-72h turnaround.',
+      image: '/images/efzee/sportswear-1.png',
+      badge: 'Live Design Studio',
+      tint: 'bg-[#1a1426]/75',
+      categoryKey: 'sportswear',
+      highlights: ['Dri-Fit Performance Knit', 'Zero-Fade Sublimation', '48-72h Express Delivery'],
+      link: '/design',
+    },
   ];
 
   // Auto-advance slider every 5.5s, pause cleanly when hovered
@@ -359,25 +389,56 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
         </div>
 
         {/* ============================================================== */}
-        {/* BOTTOM STATS MATRIX (Clean, High-Contrast Light Trust Anchors) */}
+        {/* BOTTOM STATS MATRIX (Clean Light Editorial Metric Strip)        */}
         {/* ============================================================== */}
-        <div className="mt-8 pt-7 border-t border-slate-200/80 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1">
-            <p className="text-xl sm:text-2xl font-bold text-slate-900 font-mono">35+ Years</p>
-            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Uniform Industry Expertise</p>
-          </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1">
-            <p className="text-xl sm:text-2xl font-bold text-slate-900 font-mono">30,000+</p>
-            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Garments Monthly Capacity</p>
-          </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1">
-            <p className="text-xl sm:text-2xl font-bold text-amber-600 font-mono">48-72h</p>
-            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Express Delivery Speed</p>
-          </div>
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-1">
-            <p className="text-xl sm:text-2xl font-bold text-emerald-600 font-mono">Eco &amp; ISO</p>
-            <p className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Recycled &amp; Certified Quality</p>
-          </div>
+        <div className="mt-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden">
+          {[
+            {
+              value: '35+ Years',
+              label: 'Uniform Industry Expertise',
+              icon: <ShieldCheck className="w-5 h-5 text-amber-600" />,
+              badgeBg: 'bg-amber-50 border-amber-200/80',
+              valueColor: 'text-slate-900',
+            },
+            {
+              value: '30,000+',
+              label: 'Garments Monthly Capacity',
+              icon: <Shirt className="w-5 h-5 text-sky-600" />,
+              badgeBg: 'bg-sky-50 border-sky-200/80',
+              valueColor: 'text-slate-900',
+            },
+            {
+              value: '48–72h',
+              label: 'Express Delivery Speed',
+              icon: <Clock className="w-5 h-5 text-amber-600" />,
+              badgeBg: 'bg-amber-50 border-amber-200/80',
+              valueColor: 'text-amber-600',
+            },
+            {
+              value: 'Eco & ISO',
+              label: 'Recycled & Certified Quality',
+              icon: <Sparkles className="w-5 h-5 text-emerald-600" />,
+              badgeBg: 'bg-emerald-50 border-emerald-200/80',
+              valueColor: 'text-emerald-600',
+            },
+          ].map((stat) => (
+            <div
+              key={stat.value}
+              className="group flex items-center gap-3.5 px-5 py-4 hover:bg-slate-50/80 transition-colors"
+            >
+              <div className={`w-11 h-11 rounded-xl border ${stat.badgeBg} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}>
+                {stat.icon}
+              </div>
+              <div className="min-w-0">
+                <p className={`font-sans text-xl sm:text-2xl font-extrabold tracking-tight leading-tight ${stat.valueColor}`}>
+                  {stat.value}
+                </p>
+                <p className="font-sans text-[11px] font-semibold text-slate-500 tracking-wide mt-0.5 truncate">
+                  {stat.label}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

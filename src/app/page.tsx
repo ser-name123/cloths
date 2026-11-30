@@ -68,26 +68,26 @@ export default function Home() {
           {/* 2.5. Comprehensive In-House Manufacturing Services Breakdown */}
           <CoreServices onOpenQuoteModal={handleOpenQuoteModal} />
 
-          {/* 3. Direct Ready-to-Ship Wholesale Inventory & Instant Sample E-Commerce Store */}
+          {/* 4. Interactive Design Studio Showcase & Instructions */}
+          <LiveCustomizer
+            currentCurrency={currentCurrency}
+            onOpenQuoteModal={handleOpenQuoteModal}
+          />
+
+          {/* 5. Direct Ready-to-Ship Wholesale Inventory & Instant Sample E-Commerce Store */}
           <ReadyStockShop
             currentCurrency={currentCurrency}
             onOpenQuoteModal={handleOpenQuoteModal}
           />
 
-          {/* 4. Interactive Instant Quote Calculator (Klothon + Merchlist Model) */}
+          {/* 6. Interactive Instant Quote Calculator (Klothon + Merchlist Model) */}
           <QuoteBuilder
             currentCurrency={currentCurrency}
             onOpenQuoteModal={handleOpenQuoteModal}
           />
 
-          {/* 5. Filterable Wholesale & On-Demand Catalog (with Direct Sample Buy) */}
+          {/* 7. Filterable Wholesale & On-Demand Catalog (with Direct Sample Buy) */}
           <ProductCatalog
-            currentCurrency={currentCurrency}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
-          {/* 6. 3D Live Customizer Studio (The Merchlist Inspired) */}
-          <LiveCustomizer
             currentCurrency={currentCurrency}
             onOpenQuoteModal={handleOpenQuoteModal}
           />

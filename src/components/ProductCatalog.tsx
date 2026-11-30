@@ -60,7 +60,7 @@ export default function ProductCatalog({ currentCurrency, onOpenQuoteModal }: Pr
     const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           item.description.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
-  });
+  }).slice(0, 4);
 
   return (
     <section id="catalog" className="scroll-mt-24 sm:scroll-mt-28 py-20 bg-white border-b border-slate-200/80">

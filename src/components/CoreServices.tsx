@@ -1,20 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Scissors, 
-  Sparkles, 
-  Palette, 
-  ShieldCheck, 
-  Gift, 
-  Tag, 
-  ArrowRight, 
-  CheckCircle2, 
-  Clock, 
-  Layers, 
-  Factory, 
-  Zap, 
-  Check, 
+import {
+  Scissors,
+  Sparkles,
+  Palette,
+  ShieldCheck,
+  Gift,
+  Tag,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Layers,
+  Factory,
+  Zap,
+  Check,
   ChevronRight,
   Flame,
   Award,
@@ -113,92 +113,26 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
       idealFor: 'Sportswear, delivery & F&B uniforms, school PE kits, promotional merchandise',
       highlightPills: ['Sublimation', 'DTF Print', 'Screen Printing', 'Eco-Friendly'],
     },
-    {
-      id: 'certified-workwear',
-      categoryKey: 'workwear',
-      number: '04',
-      tabCategory: 'safety',
-      badge: 'Industrial, Health & Hospitality',
-      title: 'Industrial Workwear, Hospitality & Healthcare',
-      tagline: 'Logistics • Delivery & F&B • Healthcare • Industrial Safety',
-      description: 'Functional, durable uniforms built for demanding work environments — including industrial coveralls, hi-vis workwear, antimicrobial healthcare scrubs, hospitality chef wear, and school uniforms.',
-      turnaround: '30,000 Garments/Month',
-      moq: 'Enterprise & Tender Ready',
-      image: '/images/efzee/industrial-1.png',
-      icon: ShieldCheck,
-      specs: [
-        'Industrial workwear & high-visibility safety gear',
-        'Healthcare scrubs, lab coats & clinical uniforms',
-        'Hospitality, delivery & F&B front/back-of-house wear',
-        'School uniforms & recycled eco-friendly fabric lines'
-      ],
-      idealFor: 'Logistics & delivery fleets, hospitals, hotels & restaurants, schools, industrial plants',
-      highlightPills: ['Industrial', 'Healthcare', 'Hospitality', 'School Uniforms', 'Eco Options'],
-    },
-    {
-      id: 'corporate-gifting',
-      categoryKey: 'gifting',
-      number: '05',
-      tabCategory: 'gifting',
-      badge: 'New Collection & Gifting',
-      title: 'Premium Winter Jackets & Corporate Gifts',
-      tagline: 'Fleece, Bomber & Waterproof Jackets • Promotional Gifts',
-      description: 'Exclusive winter jackets designed for dynamic professionals in Dubai (fleece, bomber, and waterproof styles) alongside custom promotional gifts and curated corporate merchandise.',
-      turnaround: 'Express UAE & GCC Dispatch',
-      moq: 'Custom Bulk Tiers',
-      image: '/images/efzee/feature-1.png',
-      icon: Gift,
-      specs: [
-        'Fleece, bomber & waterproof winter jackets with logo',
-        'Custom promotional gifts & corporate welcome kits',
-        'Weather-resistant, breathable professional materials',
-        'Ideal for corporate settings, outdoor events & commutes'
-      ],
-      idealFor: 'Corporate winter outerwear, outdoor event teams, client gifting, promotional campaigns',
-      highlightPills: ['Winter Jackets', 'Fleece & Bomber', 'Corporate Gifts', 'Logo Branded'],
-    },
-    {
-      id: 'private-labeling',
-      categoryKey: 'apparel',
-      number: '06',
-      tabCategory: 'apparel',
-      badge: 'Showroom & Consultation',
-      title: 'Hands-On Showroom Development & Sizing',
-      tagline: 'Showroom #1 Fashion Mart Ajman • HO CBD Building Dubai',
-      description: 'Visit our centrally located showroom for hands-on uniform development — meet our consultants, review fabric swatches, finalize fits, and align designs with your brand and operational requirements.',
-      turnaround: 'Direct Consultation',
-      moq: 'End-to-End Partnership',
-      image: '/images/efzee/showroom-team.jpg',
-      icon: Tag,
-      specs: [
-        'Dedicated uniform consultants & fabric swatch review',
-        'Custom fit trials & department-wise size grading',
-        'Consistent multi-year re-order stock management',
-        'Serving UAE, Kuwait, Qatar & GCC enterprises'
-      ],
-      idealFor: 'Multi-branch corporates, schools, hospitality groups, government & security contractors',
-      highlightPills: ['Ajman Showroom #1', 'Dubai HO', 'Fit Trials', 'GCC Delivery'],
-    },
   ];
 
-  const filteredServices = activeTab === 'all' 
-    ? services 
+  const filteredServices = activeTab === 'all'
+    ? services
     : services.filter(s => s.tabCategory === activeTab);
 
   return (
     <section id="services" className="relative bg-[#f8f9fb] py-16 sm:py-20 lg:py-24 border-b border-slate-200/80 overflow-hidden">
-      
+
       {/* Subtle Background Accent Orbs */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* ============================================================== */}
         {/* SECTION HEADER & VALUE PROPOSITION                             */}
         {/* ============================================================== */}
         <div className="max-w-4xl mx-auto text-center mb-10 lg:mb-14 reveal-on-scroll">
-          
+
           {/* Micro-badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-900 text-xs font-bold tracking-wide uppercase mb-4 shadow-2xs">
             <Layers className="w-3.5 h-3.5 text-amber-600" />
@@ -206,10 +140,15 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-            35+ Years of Uniform Craft. <br className="hidden sm:inline" />
-            <span className="animate-text-shine">
+          <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-950 tracking-tight leading-[1.18]">
+            <span className="inline-block px-3.5 py-0.5 rounded-2xl bg-slate-950 text-amber-400 shadow-md mr-2">
+              35+ Years
+            </span>
+            <span>of Uniform Craft.</span>
+            <br className="hidden sm:inline" />
+            <span className="relative inline-block mt-1.5 animate-text-shine">
               Every Thread Counts.
+              <span className="block h-1.5 w-2/3 mx-auto mt-1 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 opacity-90" />
             </span>
           </h2>
 
@@ -226,7 +165,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
           {/* Service Category Filter Pills (Touch-scrollable on mobile) */}
           <div className="mt-6 sm:mt-8 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-2 px-1">
             {[
-              { key: 'all', label: 'All Services (6)' },
+              { key: 'all', label: 'All Services (3)' },
               { key: 'apparel', label: 'Bespoke Cut & Sew' },
               { key: 'branding', label: 'Embroidery & Print' },
               { key: 'safety', label: 'Safety & Workwear' },
@@ -235,11 +174,10 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key as any)}
-                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 chip-hover ${
-                  activeTab === tab.key
+                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 chip-hover ${activeTab === tab.key
                     ? 'bg-slate-950 text-white shadow-md border border-slate-900'
                     : 'bg-white text-slate-600 hover:text-slate-950 hover:bg-slate-100 border border-slate-200/80 shadow-2xs'
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -254,7 +192,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {filteredServices.map((service, idx) => {
             const Icon = service.icon;
-            
+
             return (
               <div
                 key={service.id}
@@ -318,7 +256,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
                     {/* Key Technical Spec Chips (Interactive Modern Badges) */}
                     <div className="flex flex-wrap gap-1.5 pt-1 mb-3.5">
                       {service.highlightPills.map((pill, pIdx) => (
-                        <span 
+                        <span
                           key={pIdx}
                           className="px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200/70 text-[10.5px] font-medium text-slate-700 chip-hover"
                         >
@@ -368,7 +306,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
         {/* ============================================================== */}
         <div className="mt-12 sm:mt-16 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-xs reveal-on-scroll">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
-            
+
             <div className="flex items-center gap-3.5 sm:px-4 pt-3 sm:pt-0">
               <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-700 flex items-center justify-center shrink-0">
                 <Factory className="w-5 h-5" />

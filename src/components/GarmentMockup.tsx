@@ -2,8 +2,8 @@
 
 import React, { useRef } from 'react';
 
-export type GarmentShape = 'polo' | 'blazer' | 'jacket' | 'hospitality' | 'scrub' | 'coverall' | 'jersey';
-export type ViewSide = 'front' | 'back';
+export type GarmentShape = 'tee' | 'polo' | 'blazer' | 'jacket' | 'hospitality' | 'scrub' | 'coverall' | 'jersey' | 'pants' | 'shorts';
+export type ViewSide = 'front' | 'back' | 'right' | 'left';
 export type PlacementKey = 'chest' | 'center' | 'sleeve' | 'back';
 export type TechniqueKey = 'embroidery' | '3d-print' | 'rubberized' | 'dtf' | 'sublimation';
 export type SleeveLength = 'short' | 'full';
@@ -87,13 +87,37 @@ export default function GarmentMockup({
   const sleeveDark = shadeColor(sleeveColor, -20);
   const seamColor = isLightColor(bodyColor) ? 'rgba(15,23,42,0.16)' : 'rgba(255,255,255,0.22)';
 
-  const isFullSleeve = sleeveLength === 'full' || shape === 'jacket' || shape === 'blazer' || shape === 'coverall';
+  const isBottom = shape === 'pants' || shape === 'shorts';
+  const isSideView = view === 'right' || view === 'left';
+  const effectiveShape = isBottom ? (sleeveLength === 'short' ? 'shorts' : 'pants') : shape;
+  const isFullSleeve = sleeveLength === 'full' || effectiveShape === 'jacket' || effectiveShape === 'blazer' || effectiveShape === 'coverall';
 
-  // Sculpted torso path with natural shoulder slope & tapered waist
-  const torsoPath =
-    shape === 'coverall'
-      ? 'M132 58 Q200 72 268 58 L286 78 Q290 125 288 165 L288 408 L206 408 L202 288 L198 288 L194 408 L112 408 L112 165 Q110 125 114 78 Z'
-      : 'M132 60 Q200 76 268 60 L292 84 Q288 135 284 185 L286 386 Q200 398 114 386 L116 185 Q112 135 108 84 Z';
+  // Sculpted torso path (Front/Back vs Left/Right side profile)
+  const sideTorsoPath =
+    view === 'right'
+      ? 'M165 56 Q205 52 232 66 Q248 110 242 200 Q240 300 244 388 Q200 396 158 386 Q156 260 160 140 Q154 90 165 56 Z'
+      : 'M235 56 Q195 52 168 66 Q152 110 158 200 Q160 300 156 388 Q200 396 242 386 Q244 260 240 140 Q246 90 235 56 Z';
+
+  const sideSleevePath =
+    view === 'right'
+      ? isFullSleeve
+        ? 'M186 78 Q214 78 228 112 L236 254 L196 258 L182 140 Q176 96 186 78 Z'
+        : 'M184 78 Q214 78 230 112 L238 188 L190 194 L180 132 Q176 96 184 78 Z'
+      : isFullSleeve
+        ? 'M214 78 Q186 78 172 112 L164 254 L204 258 L218 140 Q224 96 214 78 Z'
+        : 'M216 78 Q186 78 170 112 L162 188 L210 194 L220 132 Q224 96 216 78 Z';
+
+  const torsoPath = isSideView
+    ? isBottom
+      ? 'M164 56 L236 56 L242 200 L236 396 L166 396 L160 200 Z'
+      : sideTorsoPath
+    : effectiveShape === 'pants'
+      ? 'M118 52 L282 52 L292 145 L284 404 L214 404 L200 185 L186 404 L116 404 L108 145 Z'
+      : effectiveShape === 'shorts'
+        ? 'M114 58 L286 58 L302 246 L216 254 L200 176 L184 254 L98 246 Z'
+        : effectiveShape === 'coverall'
+          ? 'M132 58 Q200 72 268 58 L286 78 Q290 125 288 165 L288 408 L206 408 L202 288 L198 288 L194 408 L112 408 L112 165 Q110 125 114 78 Z'
+          : 'M132 60 Q200 76 268 60 L292 84 Q288 135 284 185 L286 386 Q200 398 114 386 L116 185 Q112 135 108 84 Z';
 
   // Left & Right Sleeve paths (anatomical angle + smooth shoulder cap)
   const leftSleevePath = isFullSleeve
@@ -105,8 +129,15 @@ export default function GarmentMockup({
     : 'M268 60 L292 84 Q316 114 334 154 L358 192 L312 212 L286 152 Q282 132 284 144 Z';
 
   // Base anchor for logo zone
-  const basePos =
-    view === 'back' || placement === 'back'
+  const basePos = isBottom
+    ? view === 'back' || placement === 'back'
+      ? { top: effectiveShape === 'shorts' ? 30 : 26, left: 60 }
+      : placement === 'chest'
+        ? { top: effectiveShape === 'shorts' ? 40 : 42, left: 61 }
+        : placement === 'sleeve'
+          ? { top: effectiveShape === 'shorts' ? 40 : 42, left: 39 }
+          : { top: effectiveShape === 'shorts' ? 32 : 34, left: 61 }
+    : view === 'back' || placement === 'back'
       ? { top: 29, left: 50 }
       : placement === 'chest'
         ? { top: 32, left: 60 }
@@ -211,14 +242,32 @@ export default function GarmentMockup({
           </clipPath>
         </defs>
 
-        {/* Left & Right Sleeves */}
-        <path d={leftSleevePath} fill={sleeveColor} stroke={sleeveDark} strokeWidth="1.4" strokeLinejoin="round" />
-        <path d={rightSleevePath} fill={sleeveColor} stroke={sleeveDark} strokeWidth="1.4" strokeLinejoin="round" />
-        <path d={leftSleevePath} fill="url(#verticalDrape)" pointerEvents="none" />
-        <path d={rightSleevePath} fill="url(#verticalDrape)" pointerEvents="none" />
+        {/* Left & Right Sleeves (Tops only) */}
+        {!isBottom && !isSideView && (
+          <>
+            <path d={leftSleevePath} fill={sleeveColor} stroke={sleeveDark} strokeWidth="1.2" strokeLinejoin="round" />
+            <path d={rightSleevePath} fill={sleeveColor} stroke={sleeveDark} strokeWidth="1.2" strokeLinejoin="round" />
+            <path d={leftSleevePath} fill="url(#verticalDrape)" pointerEvents="none" />
+            <path d={rightSleevePath} fill="url(#verticalDrape)" pointerEvents="none" />
+          </>
+        )}
 
         {/* Main Torso */}
-        <path d={torsoPath} fill={bodyColor} stroke={darkShade} strokeWidth="1.5" strokeLinejoin="round" />
+        <path
+          d={torsoPath}
+          fill={bodyColor}
+          stroke={shape === 'tee' || shape === 'jersey' ? shadeColor(bodyColor, -10) : darkShade}
+          strokeWidth={shape === 'tee' || shape === 'jersey' ? '0.8' : '1.2'}
+          strokeLinejoin="round"
+        />
+
+        {/* Side Profile Sleeve Overlay */}
+        {!isBottom && isSideView && (
+          <>
+            <path d={sideSleevePath} fill={sleeveColor} stroke={sleeveDark} strokeWidth="1.2" strokeLinejoin="round" />
+            <path d={sideSleevePath} fill="url(#torso3D)" pointerEvents="none" />
+          </>
+        )}
 
         {/* Uniform Cut-and-Sew Pattern Overlays (Clipped to Torso) */}
         <g clipPath="url(#torsoClip)" pointerEvents="none">
@@ -261,30 +310,117 @@ export default function GarmentMockup({
           )}
         </g>
 
-        {/* Armhole Raglan Stitch Seams */}
-        <path
-          d="M114 146 Q124 106 132 60 M286 146 Q276 106 268 60"
-          fill="none"
-          stroke={seamColor}
-          strokeWidth="1.4"
-          strokeDasharray="3.5 2.5"
-        />
-
-        {/* Accent Sleeve Cuffs */}
-        {isFullSleeve ? (
+        {/* Armhole Raglan Stitch Seams & Accent Cuffs (Front/Back Tops only) */}
+        {!isBottom && !isSideView && (
           <>
-            <path d="M24 248 L62 263 L59 272 L20 256 Z" fill={accentColor} opacity="0.95" />
-            <path d="M376 248 L338 263 L341 272 L380 256 Z" fill={accentColor} opacity="0.95" />
-          </>
-        ) : (
-          <>
-            <path d="M44 186 L90 206 L86 214 L40 194 Z" fill={accentColor} opacity="0.95" />
-            <path d="M356 186 L310 206 L314 214 L360 194 Z" fill={accentColor} opacity="0.95" />
+            <path
+              d="M114 146 Q124 106 132 60 M286 146 Q276 106 268 60"
+              fill="none"
+              stroke={seamColor}
+              strokeWidth="1.4"
+              strokeDasharray="3.5 2.5"
+            />
+            {isFullSleeve ? (
+              <>
+                <path d="M24 248 L62 263 L59 272 L20 256 Z" fill={accentColor} opacity="0.95" />
+                <path d="M376 248 L338 263 L341 272 L380 256 Z" fill={accentColor} opacity="0.95" />
+              </>
+            ) : (
+              <>
+                <path d="M44 186 L90 206 L86 214 L40 194 Z" fill={accentColor} opacity="0.95" />
+                <path d="M356 186 L310 206 L314 214 L360 194 Z" fill={accentColor} opacity="0.95" />
+              </>
+            )}
           </>
         )}
 
-        {/* Optional Chest Pocket (Left Chest) */}
-        {hasPocket && view === 'front' && (
+        {/* Pants & Shorts Details (Waistband, Fly/Drawstring, Cargo Pockets, Hem Trim) */}
+        {isBottom && !isSideView && (
+          <g>
+            {/* Waistband */}
+            <rect
+              x={effectiveShape === 'shorts' ? 114 : 118}
+              y={effectiveShape === 'shorts' ? 58 : 52}
+              width={effectiveShape === 'shorts' ? 172 : 164}
+              height="18"
+              rx="3"
+              fill={accentColor}
+              stroke={darkShade}
+              strokeWidth="1.2"
+            />
+            {/* Front Fly / Drawstring */}
+            {view === 'front' ? (
+              effectiveShape === 'pants' ? (
+                <g>
+                  <line x1="200" y1="70" x2="200" y2="165" stroke={seamColor} strokeWidth="1.8" />
+                  {/* Belt Loops */}
+                  {[135, 168, 232, 265].map((lx) => (
+                    <rect key={lx} x={lx} y="51" width="5" height="20" rx="1" fill={darkShade} />
+                  ))}
+                  {/* Slant Side Pockets */}
+                  <path d="M120 76 L146 118" fill="none" stroke={seamColor} strokeWidth="1.6" />
+                  <path d="M280 76 L254 118" fill="none" stroke={seamColor} strokeWidth="1.6" />
+                </g>
+              ) : (
+                /* Shorts Drawstring */
+                <g>
+                  <path d="M192 67 Q186 92 190 108" fill="none" stroke="#f8fafc" strokeWidth="2.4" strokeLinecap="round" />
+                  <path d="M208 67 Q214 92 210 108" fill="none" stroke="#f8fafc" strokeWidth="2.4" strokeLinecap="round" />
+                </g>
+              )
+            ) : (
+              /* Back Waist Seam & Back Pockets */
+              <g>
+                <rect x="134" y="102" width="42" height="36" rx="3" fill={darkShade} fillOpacity="0.32" stroke={seamColor} strokeWidth="1.3" />
+                <rect x="224" y="102" width="42" height="36" rx="3" fill={darkShade} fillOpacity="0.32" stroke={seamColor} strokeWidth="1.3" />
+              </g>
+            )}
+
+            {/* Optional Cargo Pockets on Pants/Shorts */}
+            {hasPocket && (
+              <g>
+                <rect
+                  x={effectiveShape === 'shorts' ? 108 : 114}
+                  y={effectiveShape === 'shorts' ? 148 : 206}
+                  width="32"
+                  height={effectiveShape === 'shorts' ? 42 : 52}
+                  rx="3"
+                  fill={darkShade}
+                  fillOpacity="0.35"
+                  stroke={seamColor}
+                  strokeWidth="1.3"
+                />
+                <rect
+                  x={effectiveShape === 'shorts' ? 260 : 254}
+                  y={effectiveShape === 'shorts' ? 148 : 206}
+                  width="32"
+                  height={effectiveShape === 'shorts' ? 42 : 52}
+                  rx="3"
+                  fill={darkShade}
+                  fillOpacity="0.35"
+                  stroke={seamColor}
+                  strokeWidth="1.3"
+                />
+              </g>
+            )}
+
+            {/* Reflective / Accent Bottom Hem */}
+            {effectiveShape === 'pants' ? (
+              <>
+                <rect x="116" y="346" width="70" height="8" fill={accentColor} opacity="0.88" />
+                <rect x="214" y="346" width="70" height="8" fill={accentColor} opacity="0.88" />
+              </>
+            ) : (
+              <>
+                <path d="M99 238 L185 246 L184 254 L98 246 Z" fill={accentColor} opacity="0.92" />
+                <path d="M301 238 L215 246 L216 254 L302 246 Z" fill={accentColor} opacity="0.92" />
+              </>
+            )}
+          </g>
+        )}
+
+        {/* Optional Chest Pocket (Tops Front only) */}
+        {!isBottom && hasPocket && view === 'front' && (
           <g>
             <path
               d="M218 128 L266 128 L266 172 Q242 182 218 172 Z"
@@ -297,8 +433,8 @@ export default function GarmentMockup({
           </g>
         )}
 
-        {/* Collar & Neckline */}
-        {view === 'front' ? (
+        {/* Collar & Neckline (Front/Back Tops only) */}
+        {!isBottom && !isSideView && (view === 'front' ? (
           shape === 'polo' || shape === 'coverall' || shape === 'hospitality' ? (
             <g>
               {/* Inner Neck Shadow */}
@@ -334,7 +470,7 @@ export default function GarmentMockup({
           )
         ) : (
           <path d="M135 60 Q200 78 265 60 L258 50 Q200 66 142 50 Z" fill={accentColor} />
-        )}
+        ))}
 
         {/* Industrial Coverall Reflective Stripes */}
         {shape === 'coverall' && (
@@ -354,63 +490,113 @@ export default function GarmentMockup({
           </g>
         )}
 
-        {/* Subtle Print-Safe Guide Box */}
-        <rect
-          x={view === 'back' || placement === 'back' ? 140 : placement === 'chest' ? 212 : placement === 'sleeve' ? 56 : 145}
-          y={view === 'back' || placement === 'back' ? 105 : placement === 'chest' ? 116 : placement === 'sleeve' ? 132 : 138}
-          width={placement === 'sleeve' ? 50 : view === 'back' || placement === 'back' ? 120 : placement === 'chest' ? 62 : 110}
-          height={placement === 'sleeve' ? 36 : view === 'back' || placement === 'back' ? 76 : placement === 'chest' ? 42 : 66}
-          rx="8"
-          fill="none"
-          stroke={seamColor}
-          strokeWidth="1.1"
-          strokeDasharray="3.5 3.5"
-        />
+        {/* Subtle Print-Safe Guide Box (only when brandText or uploadedLogo is active) */}
+        {(brandText.trim().length > 0 || !!uploadedLogo) && !isSideView && (
+          <rect
+            x={
+              isBottom
+                ? placement === 'sleeve'
+                  ? 124
+                  : 218
+                : view === 'back' || placement === 'back'
+                  ? 140
+                  : placement === 'chest'
+                    ? 212
+                    : placement === 'sleeve'
+                      ? 56
+                      : 145
+            }
+            y={
+              isBottom
+                ? view === 'back' || placement === 'back'
+                  ? 100
+                  : shape === 'shorts'
+                    ? 150
+                    : 162
+                : view === 'back' || placement === 'back'
+                  ? 105
+                  : placement === 'chest'
+                    ? 116
+                    : placement === 'sleeve'
+                      ? 132
+                      : 138
+            }
+            width={
+              isBottom
+                ? 54
+                : placement === 'sleeve'
+                  ? 50
+                  : view === 'back' || placement === 'back'
+                    ? 120
+                    : placement === 'chest'
+                      ? 62
+                      : 110
+            }
+            height={
+              isBottom
+                ? 40
+                : placement === 'sleeve'
+                  ? 36
+                  : view === 'back' || placement === 'back'
+                    ? 76
+                    : placement === 'chest'
+                      ? 42
+                      : 66
+            }
+            rx="8"
+            fill="none"
+            stroke={seamColor}
+            strokeWidth="1.1"
+            strokeDasharray="3.5 3.5"
+          />
+        )}
       </svg>
 
       {/* Draggable Live Custom Logo / Text Overlay Directly on Fabric */}
-      <div
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        title="Drag to fine-tune logo position"
-        className={`absolute transition-shadow duration-200 z-10 cursor-grab active:cursor-grabbing ${techniqueVisualClass}`}
-        style={zoneStyle}
-      >
-        {uploadedLogo ? (
-          <div
-            className={`flex flex-col items-center justify-center transition-all ${
-              logoBackdrop === 'patch'
-                ? 'px-2.5 py-2 rounded-xl bg-white/95 border border-slate-300 shadow-lg'
-                : 'bg-transparent'
-            }`}
-          >
-            <img
-              src={uploadedLogo}
-              alt="Custom Logo Preview"
-              className="max-h-12 sm:max-h-14 max-w-[96px] w-auto object-contain pointer-events-none"
-            />
-          </div>
-        ) : (
-          <div
-            className={`px-2 py-1 rounded-lg text-center max-w-[105px] sm:max-w-[120px] transition-all ${
-              logoBackdrop === 'patch'
-                ? 'bg-white/95 border border-slate-300 shadow-md'
-                : 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
-            }`}
-            style={{ color: logoBackdrop === 'patch' ? '#0f172a' : textColor }}
-          >
-            <p className={`text-[9px] sm:text-[10.5px] leading-tight uppercase break-words ${fontClass}`}>
-              {brandText || 'YOUR LOGO'}
-            </p>
-            {logoBackdrop === 'patch' && (
-              <p className="text-[7px] font-mono uppercase text-slate-500 mt-0.5">
-                {technique.replace('-', ' ')}
+      {(brandText.trim().length > 0 || !!uploadedLogo) && (
+        <div
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          title="Drag to fine-tune logo position"
+          className={`absolute transition-shadow duration-200 z-10 cursor-grab active:cursor-grabbing ${techniqueVisualClass}`}
+          style={zoneStyle}
+        >
+          {uploadedLogo ? (
+            <div
+              className={`flex flex-col items-center justify-center transition-all ${
+                logoBackdrop === 'patch'
+                  ? 'px-2.5 py-2 rounded-xl bg-white/95 border border-slate-300 shadow-lg'
+                  : 'bg-transparent'
+              }`}
+            >
+              <img
+                src={uploadedLogo}
+                alt="Custom Logo Preview"
+                className="max-h-12 sm:max-h-14 max-w-[96px] w-auto object-contain pointer-events-none"
+              />
+            </div>
+          ) : (
+            <div
+              className={`px-2 py-1 rounded-lg text-center max-w-[105px] sm:max-w-[120px] transition-all ${
+                logoBackdrop === 'patch'
+                  ? 'bg-white/95 border border-slate-300 shadow-md'
+                  : 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
+              }`}
+              style={{ color: logoBackdrop === 'patch' ? '#0f172a' : textColor }}
+            >
+              <p className={`text-[9px] sm:text-[10.5px] leading-tight uppercase break-words ${fontClass}`}>
+                {brandText}
               </p>
-            )}
-          </div>
-        )}
-      </div>
+              {logoBackdrop === 'patch' && (
+                <p className="text-[7px] font-mono uppercase text-slate-500 mt-0.5">
+                  {technique.replace('-', ' ')}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

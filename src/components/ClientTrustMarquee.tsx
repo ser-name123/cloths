@@ -9,7 +9,7 @@ export default function ClientTrustMarquee() {
   const duplicatedLogos = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   return (
-    <section className="pt-10 pb-12 bg-[#fafbfc] border-b border-slate-200/80 overflow-hidden">
+    <section className="pt-10 pb-12 bg-white border-b border-slate-200/80 overflow-hidden">
       <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 mb-6 text-center space-y-1.5">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[11px] font-semibold text-amber-900 tracking-wider uppercase">
           <span>Our Clientele</span>
@@ -24,18 +24,18 @@ export default function ClientTrustMarquee() {
 
       {/* Seamless Infinite Auto-Scrolling Marquee Track */}
       <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
-        <div className="animate-marquee gap-5 py-2">
+        <div className="animate-marquee gap-12 sm:gap-16 py-4 items-center">
           {/* Track 1 */}
-          <div className="flex gap-5 shrink-0">
+          <div className="flex items-center gap-12 sm:gap-16 shrink-0">
             {duplicatedLogos.map((logo, idx) => (
               <div
                 key={`track1-${idx}`}
-                className="w-40 h-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 flex items-center justify-center shadow-2xs hover:border-amber-400/80 hover:shadow-md transition-all select-none shrink-0"
+                className="h-14 sm:h-16 px-2 flex items-center justify-center select-none shrink-0"
               >
                 <img
                   src={logo.image}
                   alt={logo.name}
-                  className="max-h-12 w-auto object-contain"
+                  className="max-h-10 sm:max-h-12 w-auto object-contain opacity-90 hover:opacity-100 hover:scale-105 transition-all"
                   loading="lazy"
                 />
               </div>
@@ -43,16 +43,16 @@ export default function ClientTrustMarquee() {
           </div>
 
           {/* Track 2 (Duplicate for continuous loop) */}
-          <div className="flex gap-5 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-12 sm:gap-16 shrink-0" aria-hidden="true">
             {duplicatedLogos.map((logo, idx) => (
               <div
                 key={`track2-${idx}`}
-                className="w-40 h-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 flex items-center justify-center shadow-2xs hover:border-amber-400/80 hover:shadow-md transition-all select-none shrink-0"
+                className="h-14 sm:h-16 px-2 flex items-center justify-center select-none shrink-0"
               >
                 <img
                   src={logo.image}
                   alt={logo.name}
-                  className="max-h-12 w-auto object-contain"
+                  className="max-h-10 sm:max-h-12 w-auto object-contain opacity-90 hover:opacity-100 hover:scale-105 transition-all"
                   loading="lazy"
                 />
               </div>

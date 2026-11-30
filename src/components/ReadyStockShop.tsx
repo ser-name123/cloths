@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { Currency } from '@/types';
@@ -135,82 +135,6 @@ export default function ReadyStockShop({ currentCurrency, onOpenQuoteModal }: Re
       ],
       sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'],
       badge: 'Industrial Grade',
-    },
-    {
-      id: 'ecom-vip-swag',
-      title: 'Healthcare Antimicrobial Medical Scrubs & Lab Coat',
-      category: 'workwear',
-      sku: 'US81-HLTH-202',
-      samplePriceAED: 62,
-      wholesalePriceAED: 46,
-      stockCount: 1850,
-      rating: 5.0,
-      reviewCount: 76,
-      image: '/images/efzee/health-1.png',
-      fabric: 'Breathable 4-Way Stretch Clinical Fabric',
-      colors: [
-        { name: 'Medical Teal', hex: '#0d9488' },
-        { name: 'Royal Navy', hex: '#1e3a8a' },
-      ],
-      sizes: ['S', 'M', 'L', 'XL', '2XL'],
-      badge: 'Healthcare Ready',
-    },
-    {
-      id: 'ecom-smart-tumbler',
-      title: 'Sublimation Sportswear & Team Jersey',
-      category: 'apparel',
-      sku: 'US81-SUB-500',
-      samplePriceAED: 49,
-      wholesalePriceAED: 34,
-      stockCount: 5200,
-      rating: 4.8,
-      reviewCount: 204,
-      image: '/images/efzee/sportswear-1.png',
-      fabric: 'Moisture-Wicking DryFit with Full-Color Sublimation',
-      colors: [
-        { name: 'Custom Team Color', hex: '#18181b' },
-        { name: 'Arctic White', hex: '#ffffff' },
-        { name: 'Emirates Green', hex: '#064e3b' },
-      ],
-      sizes: ['S', 'M', 'L', 'XL', '2XL'],
-      badge: 'Full Sublimation',
-    },
-    {
-      id: 'ecom-powerbank',
-      title: 'Complete School Uniform & PE Kit Program',
-      category: 'kits',
-      sku: 'US81-SCH-100',
-      samplePriceAED: 75,
-      wholesalePriceAED: 52,
-      stockCount: 2900,
-      rating: 4.9,
-      reviewCount: 65,
-      image: '/images/efzee/school-uniforms.jpg',
-      fabric: 'Durable Cotton-Rich Shirting & Embroidered Crests',
-      colors: [
-        { name: 'Academy Navy', hex: '#1e3a8a' },
-        { name: 'Crisp White', hex: '#f8fafc' },
-      ],
-      sizes: ['Junior', 'Senior', 'Custom'],
-      badge: 'School Program',
-    },
-    {
-      id: 'ecom-swatch-ring',
-      title: 'Eco-Friendly Recycled Uniform Fabric Swatch Kit',
-      category: 'kits',
-      sku: 'US81-ECO-2026',
-      samplePriceAED: 25,
-      wholesalePriceAED: 15,
-      stockCount: 650,
-      rating: 5.0,
-      reviewCount: 94,
-      image: '/images/efzee/feature-2.png',
-      fabric: 'Includes Recycled Fabrics, Twills, Pique & Embroidery Samples',
-      colors: [
-        { name: 'Full Archive', hex: '#E2B027' },
-      ],
-      sizes: ['Complete Swatch Kit'],
-      badge: 'Eco-Friendly Options',
     },
   ];
 
