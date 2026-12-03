@@ -128,7 +128,21 @@
     ".next-v45/types/**/*.ts",
     ".next-v45/dev/types/**/*.ts",
     ".next-v46/types/**/*.ts",
-    ".next-v46/dev/types/**/*.ts"
+    ".next-v46/dev/types/**/*.ts",
+    ".next-v47/types/**/*.ts",
+    ".next-v47/dev/types/**/*.ts",
+    ".next-v48/types/**/*.ts",
+    ".next-v48/dev/types/**/*.ts",
+    ".next-v49/types/**/*.ts",
+    ".next-v49/dev/types/**/*.ts",
+    ".next-v50/types/**/*.ts",
+    ".next-v50/dev/types/**/*.ts",
+    ".next-v51/types/**/*.ts",
+    ".next-v51/dev/types/**/*.ts",
+    ".next-v52/types/**/*.ts",
+    ".next-v52/dev/types/**/*.ts",
+    ".next-v53/types/**/*.ts",
+    ".next-v53/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

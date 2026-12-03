@@ -97,8 +97,8 @@ interface DesignerProduct {
 
 const DESIGNER_PRODUCTS: DesignerProduct[] = [
   { id: 'classic-tee', name: 'Classic Crew-Neck T-Shirt', shape: 'tee', priceAED: 24, fabric: '180 GSM Combed Cotton', image: '/images/efzee/sportswear-1.png' },
-  { id: 'drifit-jersey', name: 'Dri-Fit Sports Jersey', shape: 'jersey', priceAED: 26, fabric: '160 GSM Micro-Mesh DryFit', image: '/images/efzee/sportswear-1.png' },
-  { id: 'corp-polo', name: 'Personalized Corporate Polo', shape: 'polo', priceAED: 44, fabric: '240 GSM Combed Pique', image: '/images/efzee/hero-1.jpg' },
+  { id: 'tailored-pant', name: 'Tailored Chino Trousers (Pant)', shape: 'pants', priceAED: 48, fabric: '240 GSM Stretch Cotton Twill', image: '/images/blanks/pant-front.png' },
+  { id: 'factory-dress', name: 'Factory Workwear Dress (Coverall)', shape: 'coverall', priceAED: 89, fabric: '260 GSM Heavy Cotton Twill', image: '/images/blanks/factory-front.png' },
   { id: 'corp-blazer', name: 'Executive Corporate Blazer', shape: 'blazer', priceAED: 195, fabric: 'Tropical Poly-Viscose', image: '/images/efzee/hero-3.jpg' },
   { id: 'winter-jacket', name: 'Premium Winter Jacket', shape: 'jacket', priceAED: 125, fabric: 'Weather-Resistant Fleece Shell', image: '/images/efzee/feature-1.png' },
   { id: 'ind-coverall', name: 'Industrial Safety Coverall', shape: 'coverall', priceAED: 89, fabric: '260 GSM Heavy Twill + Hi-Vis', image: '/images/efzee/industrial-1.png' },
@@ -177,6 +177,7 @@ export default function ProductDesignerStudio() {
   }, []);
 
   const product = DESIGNER_PRODUCTS.find((p) => p.id === selectedProductId) || DESIGNER_PRODUCTS[0];
+  const blankPrefix = product.id === 'tailored-pant' ? 'pant' : product.id === 'factory-dress' ? 'factory' : 'tee';
   const visibleLayers = layers.filter((l) => l.view === viewSide);
   const selectedLayer = layers.find((l) => l.id === selectedLayerId) || null;
 
@@ -1616,7 +1617,7 @@ export default function ProductDesignerStudio() {
                     <div className="w-11 h-12 sm:w-12 sm:h-14 pointer-events-none flex items-center justify-center overflow-hidden">
                       <div className="relative w-full h-full flex items-center justify-center">
                         <img
-                          src={`/images/blanks/tee-${side.id}.png`}
+                          src={`/images/blanks/${blankPrefix}-${side.id}.png`}
                           alt={side.label}
                           className="w-full h-full object-contain"
                         />
@@ -1625,8 +1626,8 @@ export default function ProductDesignerStudio() {
                             className="absolute inset-0 mix-blend-multiply opacity-85 pointer-events-none"
                             style={{
                               backgroundColor: bodyColor,
-                              WebkitMaskImage: `url(/images/blanks/tee-${side.id}.png)`,
-                              maskImage: `url(/images/blanks/tee-${side.id}.png)`,
+                              WebkitMaskImage: `url(/images/blanks/${blankPrefix}-${side.id}.png)`,
+                              maskImage: `url(/images/blanks/${blankPrefix}-${side.id}.png)`,
                               WebkitMaskSize: 'contain',
                               maskSize: 'contain',
                               WebkitMaskRepeat: 'no-repeat',
@@ -1686,7 +1687,7 @@ export default function ProductDesignerStudio() {
             >
               <div className="relative w-full h-full flex items-center justify-center">
                 <img
-                  src={`/images/blanks/tee-${viewSide}.png`}
+                  src={`/images/blanks/${blankPrefix}-${viewSide}.png`}
                   alt={`${product.name} - ${viewSide}`}
                   className="w-full h-full object-contain pointer-events-none"
                 />
@@ -1695,8 +1696,8 @@ export default function ProductDesignerStudio() {
                     className="absolute inset-0 mix-blend-multiply opacity-85 pointer-events-none"
                     style={{
                       backgroundColor: bodyColor,
-                      WebkitMaskImage: `url(/images/blanks/tee-${viewSide}.png)`,
-                      maskImage: `url(/images/blanks/tee-${viewSide}.png)`,
+                      WebkitMaskImage: `url(/images/blanks/${blankPrefix}-${viewSide}.png)`,
+                      maskImage: `url(/images/blanks/${blankPrefix}-${viewSide}.png)`,
                       WebkitMaskSize: 'contain',
                       maskSize: 'contain',
                       WebkitMaskRepeat: 'no-repeat',

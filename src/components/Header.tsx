@@ -234,6 +234,14 @@ export default function Header({ currentCurrency = 'AED', onCurrencyChange, onOp
                 Cost Estimator
               </a>
 
+              {/* Direct Link 8: Gallery */}
+              <Link
+                href="/gallery"
+                className="px-1.5 xl:px-2 py-1 rounded-md text-[11.5px] xl:text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100/70 transition-colors whitespace-nowrap"
+              >
+                Gallery
+              </Link>
+
               {/* Mega Menu 5: More (About Us, Uniforms, Services, Blog) */}
               <div
                 onMouseEnter={() => handleMouseEnter('more')}
@@ -1455,6 +1463,14 @@ export default function Header({ currentCurrency = 'AED', onCurrencyChange, onOp
                   <span className="text-[11px] text-slate-500">Uniform guides, fabric specs &amp; enterprise stories</span>
                 </a>
                 <Link
+                  href="/gallery"
+                  onClick={() => setActiveMegaMenu(null)}
+                  className="block p-3 rounded-2xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200/80 hover:border-amber-300 transition-all"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-900 block">Gallery →</span>
+                  <span className="text-[11px] text-slate-500">77+ real uniform &amp; workwear production photos</span>
+                </Link>
+                <Link
                   href="/design"
                   onClick={() => setActiveMegaMenu(null)}
                   className="block p-3 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition-all"
@@ -1677,6 +1693,28 @@ export default function Header({ currentCurrency = 'AED', onCurrencyChange, onOp
               >
                 <span>Instant Cost Calculator</span>
               </a>
+            </div>
+
+            <div className="border-b border-slate-100 pb-2">
+              <Link
+                href="/gallery"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between py-2 text-sm font-bold text-slate-900"
+              >
+                <span>Production Gallery</span>
+                <ArrowRight className="w-4 h-4 text-amber-600" />
+              </Link>
+            </div>
+
+            <div className="border-b border-slate-100 pb-2">
+              <Link
+                href="/design"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between py-2 text-sm font-bold text-amber-700"
+              >
+                <span>Live Design Studio</span>
+                <ArrowRight className="w-4 h-4 text-amber-600" />
+              </Link>
             </div>
 
           </div>
