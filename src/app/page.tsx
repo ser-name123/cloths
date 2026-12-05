@@ -6,13 +6,11 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import ClientTrustMarquee from '@/components/ClientTrustMarquee';
 import CoreServices from '@/components/CoreServices';
-import ReadyStockShop from '@/components/ReadyStockShop';
 import QuoteBuilder from '@/components/QuoteBuilder';
 import ProductCatalog from '@/components/ProductCatalog';
 import LiveCustomizer from '@/components/LiveCustomizer';
 import ManufacturingCapabilities from '@/components/ManufacturingCapabilities';
 import IndustrySolutions from '@/components/IndustrySolutions';
-import CorporateGiftingSection from '@/components/CorporateGiftingSection';
 import Testimonials from '@/components/Testimonials';
 import Footer from '@/components/Footer';
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
@@ -74,12 +72,6 @@ export default function Home() {
             onOpenQuoteModal={handleOpenQuoteModal}
           />
 
-          {/* 5. Direct Ready-to-Ship Wholesale Inventory & Instant Sample E-Commerce Store */}
-          <ReadyStockShop
-            currentCurrency={currentCurrency}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
           {/* 6. Interactive Instant Quote Calculator (Klothon + Merchlist Model) */}
           <QuoteBuilder
             currentCurrency={currentCurrency}
@@ -97,12 +89,6 @@ export default function Home() {
 
           {/* 8. Industry & Sector Uniform Solutions (Klothon Inspired) */}
           <IndustrySolutions
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
-          {/* 9. VIP Corporate Gifting & Swag Hampers (Corporate Gifts Dubai & Baharnani) */}
-          <CorporateGiftingSection
-            currentCurrency={currentCurrency}
             onOpenQuoteModal={handleOpenQuoteModal}
           />
 

@@ -78,23 +78,24 @@ export default function LiveCustomizer({ onOpenQuoteModal }: LiveCustomizerProps
   return (
     <section
       id="customizer"
-      className="py-14 lg:py-20 bg-gradient-to-b from-white via-[#f8fafc] to-white border-b border-slate-200/80"
+      className="py-14 lg:py-20 bg-slate-950 text-white border-b border-white/10 relative overflow-hidden"
     >
-      <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute -top-24 right-1/4 w-[640px] h-[280px] rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
+      <div className="relative max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-10 lg:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950 text-amber-400 text-[11px] font-bold tracking-wider uppercase mb-3 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold tracking-wider uppercase mb-3 shadow-sm">
             <Wand2 className="w-3.5 h-3.5" />
             <span>Uniform Studio 81 • Interactive Design Studio</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-slate-950 tracking-tight leading-[1.12]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-black text-white tracking-tight leading-[1.12]">
             Design Your Uniforms in{' '}
-            <span className="relative inline-block text-amber-600">
+            <span className="relative inline-block text-amber-400">
               Our Dedicated Studio
-              <span className="block h-1 w-full rounded-full bg-gradient-to-r from-amber-500 to-amber-300 mt-1" />
+              <span className="block h-1 w-full rounded-full bg-gradient-to-r from-amber-400 to-amber-200 mt-1" />
             </span>
           </h2>
-          <p className="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed">
             All live garment coloring, 100+ Google Fonts, drag-and-drop artwork, and XS–3XL sizing
             now live inside our full-screen Design Studio. Preview how it works below and launch with one click.
           </p>
@@ -234,19 +235,19 @@ export default function LiveCustomizer({ onOpenQuoteModal }: LiveCustomizerProps
                 return (
                   <div
                     key={item.step}
-                    className="group p-5 rounded-2xl bg-white border border-slate-200/90 hover:border-amber-400/80 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3"
+                    className="group p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-amber-400/60 hover:bg-white/[0.07] hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3"
                   >
                     <div className="flex items-center justify-between">
                       <div className={`w-10 h-10 rounded-xl border ${item.accent} flex items-center justify-center group-hover:scale-105 transition-transform`}>
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-extrabold text-slate-500 group-hover:bg-amber-100 group-hover:text-amber-800 transition-colors">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-extrabold text-slate-300 group-hover:bg-amber-400/20 group-hover:text-amber-300 transition-colors">
                         STEP {item.step}
                       </span>
                     </div>
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold text-slate-950">{item.title}</h3>
-                      <p className="text-xs text-slate-600 leading-relaxed mt-1">{item.desc}</p>
+                      <h3 className="text-sm sm:text-base font-bold text-white">{item.title}</h3>
+                      <p className="text-xs text-slate-300 leading-relaxed mt-1">{item.desc}</p>
                     </div>
                   </div>
                 );
@@ -254,62 +255,62 @@ export default function LiveCustomizer({ onOpenQuoteModal }: LiveCustomizerProps
             </div>
 
             {/* Technical Specs & Artwork Guidelines Card */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white/[0.04] border border-white/10 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-amber-600" />
-                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                  <Layers className="w-4 h-4 text-amber-400" />
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-white">
                     Studio Specifications &amp; Print Guidelines
                   </h4>
                 </div>
                 <Link
                   href="/design"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-bold transition-colors"
                 >
                   <span>Start Designing Now</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
-                  <FileCheck2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
+                  <FileCheck2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-slate-900">Artwork Formats</p>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
+                    <p className="text-xs font-bold text-white">Artwork Formats</p>
+                    <p className="text-[11px] text-slate-300 mt-0.5">
                       Transparent PNG, SVG Vector, JPG or WEBP (300 DPI).
                     </p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-slate-900">Print &amp; Stitch</p>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
+                    <p className="text-xs font-bold text-white">Print &amp; Stitch</p>
+                    <p className="text-[11px] text-slate-300 mt-0.5">
                       DTF Full-Color, 3D Embroidery, Sublimation &amp; Screen.
                     </p>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
+                  <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-slate-900">Dispatch &amp; MOQ</p>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
+                    <p className="text-xs font-bold text-white">Dispatch &amp; MOQ</p>
+                    <p className="text-[11px] text-slate-300 mt-0.5">
                       No minimum in Studio • 48–72h UAE &amp; GCC Express.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-[11px] font-semibold text-slate-600">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-[11px] font-semibold text-slate-300">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   Free digital mockup proof before production
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   Save &amp; reload designs anytime
                 </span>
               </div>

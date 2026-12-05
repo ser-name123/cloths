@@ -58,7 +58,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
       description: 'EFZEE Fashion designs and manufactures custom corporate uniforms, tailored blazers, oxford shirts, and personalized polos that reflect your brand identity while supporting daily operational comfort.',
       turnaround: 'Fast Turnaround • Bulk Tiers',
       moq: 'Flexible Corporate MOQ',
-      image: '/images/efzee/hero-1.jpg',
+      image: '/images/gallery/gallery-03.jpeg',
       icon: Scissors,
       specs: [
         'Custom design, fabric selection & consistent sizing',
@@ -80,7 +80,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
       description: 'Extensive personalization options using the latest branding techniques including 3D print, rubberized print, and high-precision embroidery built to withstand commercial laundering without fading.',
       turnaround: '24-48h Sample Proof',
       moq: 'Flexible / Bulk Tiers',
-      image: '/images/efzee/feature-2.png',
+      image: '/images/gallery/gallery-01.jpeg',
       icon: Sparkles,
       specs: [
         'Multi-head computerized embroidery for crests & logos',
@@ -102,7 +102,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
       description: 'Vibrant t-shirt prints, full-garment sublimation sportswear, and long-lasting screen printing engineered for bright, crisp branding across corporate events, delivery fleets, and sports teams.',
       turnaround: 'Fast Turnaround • Express Run',
       moq: 'Low MOQ / Bulk',
-      image: '/images/efzee/sublimation-1.png',
+      image: '/images/gallery/gallery-02.jpeg',
       icon: Palette,
       specs: [
         'All-over sublimation printing for sportswear & PE kits',
@@ -120,7 +120,7 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
     : services.filter(s => s.tabCategory === activeTab);
 
   return (
-    <section id="services" className="relative bg-[#f8f9fb] py-16 sm:py-20 lg:py-24 border-b border-slate-200/80 overflow-hidden">
+    <section id="services" className="relative bg-white py-16 sm:py-20 lg:py-24 border-b border-slate-200/80 overflow-hidden">
 
       {/* Subtle Background Accent Orbs */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -175,8 +175,8 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key as any)}
                 className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 chip-hover ${activeTab === tab.key
-                    ? 'bg-slate-950 text-white shadow-md border border-slate-900'
-                    : 'bg-white text-slate-600 hover:text-slate-950 hover:bg-slate-100 border border-slate-200/80 shadow-2xs'
+                  ? 'bg-slate-950 text-white shadow-md border border-slate-900'
+                  : 'bg-white text-slate-600 hover:text-slate-950 hover:bg-slate-100 border border-slate-200/80 shadow-2xs'
                   }`}
               >
                 {tab.label}
@@ -199,17 +199,17 @@ export default function CoreServices({ onOpenQuoteModal }: CoreServicesProps) {
                 className="group relative bg-white rounded-3xl border border-slate-200/90 hover:border-amber-400/90 shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden interactive-card spotlight-card card-tilt reveal-on-scroll"
                 style={{ animationDelay: `${idx * 80}ms` }}
               >
-                {/* 1. Rich Photographic Visual Stage */}
-                <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-slate-900 img-zoom-stage">
+                {/* 1. Header Image Area with Badges */}
+                <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-white p-4 flex items-center justify-center border-b border-slate-100">
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] filter brightness-95"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     loading="lazy"
                   />
 
-                  {/* Dark Contrast Vignette Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-black/20 pointer-events-none" />
+                  {/* Subtle Bottom Contrast Vignette for Badges */}
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/65 to-transparent pointer-events-none" />
 
                   {/* Top Bar on Image: Number & Floating Service Icon */}
                   <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10">

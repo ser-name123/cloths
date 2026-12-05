@@ -22,7 +22,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['280 GSM Pure Cotton', 'Pre-Shrunk Bio-Washed', 'Tearaway Neck Label', 'Ideal for Puff Print & Screen'],
     colors: ['#0f172a', '#f8fafc', '#78350f', '#064e3b', '#374151'],
     popularPrints: ['3D High-Density Puff', 'Silkscreen Plastisol', 'Direct to Film (DTF)'],
-    image: '/images/efzee/sportswear-1.png',
+    image: '/images/gallery/gallery-06.jpeg',
   },
   {
     id: 'prod-executive-polo',
@@ -36,7 +36,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['Anti-Pilling Finish', 'Colorfast Dye Tech', 'Reinforced Side Slits', 'Custom Knitted Cuffs'],
     colors: ['#1e293b', '#ffffff', '#1e3a8a', '#991b1b', '#0f766e'],
     popularPrints: ['Precision Embroidery', '3D & Rubberized Print'],
-    image: '/images/efzee/hero-4.jpg',
+    image: '/images/gallery/gallery-04.jpeg',
   },
   {
     id: 'prod-fleece-hoodie',
@@ -51,7 +51,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['All-Over Sublimation', 'Moisture-Wicking Fabric', 'Zero-Fade Colors', 'Custom Team Numbering'],
     colors: ['#18181b', '#d4d4d8', '#27272a', '#3f2e1e', '#1e3a5f'],
     popularPrints: ['Full Sublimation', 'DTF Transfer', 'Screen Print'],
-    image: '/images/efzee/sublimation-1.png',
+    image: '/images/gallery/gallery-02.jpeg',
   },
   {
     id: 'prod-varsity-bomber',
@@ -65,7 +65,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['Fleece, Bomber & Waterproof', 'Weather-Resistant Shell', 'Custom Logo Branding', 'Ideal for Corporate & Outdoor'],
     colors: ['#0f172a', '#1e3a8a', '#14532d', '#7f1d1d'],
     popularPrints: ['3D Embroidery', 'Rubberized Print', 'DTF Transfer'],
-    image: '/images/efzee/hero-3.jpg',
+    image: '/images/gallery/gallery-15.jpeg',
   },
 
   // --- INDUSTRIAL & SAFETY WORKWEAR (Klothon + EFZEE) ---
@@ -81,7 +81,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['FR Brass YKK 2-Way Zipper', '3M FR Reflective Taping', 'Gas Detector Loop', 'Action Back Pleats'],
     colors: ['#ea580c', '#1d4ed8', '#0e7490', '#b45309'],
     popularPrints: ['Flame Retardant Embroidery', 'FR Heat Seal Emblems'],
-    image: '/images/efzee/industrial-1.png',
+    image: '/images/gallery/gallery-03.jpeg',
   },
   {
     id: 'prod-hi-vis-vest',
@@ -95,7 +95,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['High-Vis Fluorescent Mesh', 'Heavy-Duty Zipper', 'Clear ID Badge Pocket', 'Double Reflective Bands'],
     colors: ['#84cc16', '#f97316'],
     popularPrints: ['Screen Print Back Logo', 'Chest Pocket Vinyl Heat Press'],
-    image: '/images/efzee/industrial-2.png',
+    image: '/images/gallery/gallery-20.jpeg',
   },
   {
     id: 'prod-medical-scrub',
@@ -109,7 +109,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['4-Way Spandex Stretch', 'Antimicrobial & Fluid Barrier', '7 Functional Pockets', 'Jogger Fit Pant'],
     colors: ['#0284c7', '#0d9488', '#334155', '#4f46e5', '#15803d'],
     popularPrints: ['Precision Clinic Logo Embroidery'],
-    image: '/images/efzee/health-1.png',
+    image: '/images/gallery/gallery-37.jpeg',
   },
   {
     id: 'prod-corporate-blazer',
@@ -123,7 +123,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['Lightweight Breathable Weave', 'Structured Shoulder Padding', 'Satin Jacquard Lining', 'Customized Fit Options'],
     colors: ['#0f172a', '#1e293b', '#334155', '#3f3f46'],
     popularPrints: ['Subtle Lapel Pin', 'Custom Woven Monogram Crest'],
-    image: '/images/efzee/hero-1.jpg',
+    image: '/images/gallery/gallery-05.jpeg',
   },
 
   // --- CORPORATE GIFTS & SWAG (Corporate Gifts Dubai + Baharnani) ---
@@ -167,7 +167,7 @@ export const PRODUCTS_CATALOG: ProductItem[] = [
     features: ['Aircraft Grade Aluminum', '15W Wireless + 20W PD Fast Charging', 'Foldable Kickstand', 'Multi-device Protection'],
     colors: ['#334155', '#0f172a', '#e2e8f0'],
     popularPrints: ['High-Precision Fiber Laser Etching'],
-    image: '/images/efzee/hero-3.jpg',
+    image: '/images/gallery/gallery-15.jpeg',
   },
   {
     id: 'prod-eco-tote',

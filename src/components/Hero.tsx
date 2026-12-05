@@ -2,17 +2,17 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Currency } from '@/types';
-import { 
-  ArrowUpRight, 
+import {
+  ArrowUpRight,
   ArrowRight,
-  ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
-  Flame, 
-  Scissors, 
-  Gift, 
-  Shirt, 
-  Clock, 
+  ShieldCheck,
+  Sparkles,
+  CheckCircle2,
+  Flame,
+  Scissors,
+  Gift,
+  Shirt,
+  Clock,
   ChevronRight,
   Pause,
   Play
@@ -54,7 +54,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       title: 'Crafting Identity Through Exceptional Uniform Design',
       subtitle: '35+ Years of Excellence • EFZEE Fashion',
       description: 'Good uniform design is more than clothing — it is a powerful statement about your company. Exclusively crafted uniforms create outstanding first impressions, elevate your brand image, and enhance every guest’s experience.',
-      image: '/images/efzee/showroom-team.jpg',
+      image: '/images/gallery/gallery-59.jpeg',
       badge: '30,000+ Garments / Month',
       tint: 'bg-[#121620]/75',
       categoryKey: 'apparel',
@@ -69,7 +69,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       title: 'Customized Company Uniforms to Tell Your Brand Story',
       subtitle: 'Corporate • Hospitality • Healthcare • F&B',
       description: 'EFZEE Fashion specializes in custom-designed uniform solutions for corporates, hospitality, healthcare, and logistics — combining thoughtful design, comfortable fabrics, and consistent fit across your teams.',
-      image: '/images/efzee/hero-1.jpg',
+      image: '/images/gallery/gallery-01.jpeg',
       badge: 'Tailored Brand Identity',
       tint: 'bg-[#2b170c]/75',
       categoryKey: 'workwear',
@@ -84,7 +84,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       title: 'Premium Winter Jackets & Certified Industrial Workwear',
       subtitle: 'Fleece • Bomber • Waterproof • FR Coveralls',
       description: 'Embrace the cooler season with our exclusive collection of winter jackets designed for dynamic professionals in Dubai, alongside heavy-duty industrial workwear customizable with 3D print, embroidery, DTF & sublimation.',
-      image: '/images/efzee/hero-3.jpg',
+      image: '/images/gallery/gallery-20.jpeg',
       badge: 'New Collection',
       tint: 'bg-[#10221c]/75',
       categoryKey: 'factory',
@@ -99,7 +99,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       title: 'School Uniforms, Sublimation Printing & Corporate Gifts',
       subtitle: 'Complete Educational & Promotional Solutions',
       description: 'Durable, comfortable school uniforms, vibrant sublimation sportswear, personalized polos, and curated corporate gifting — backed by our Fashion Mart Ajman showroom and rapid UAE & GCC delivery.',
-      image: '/images/efzee/school-uniforms.jpg',
+      image: '/images/gallery/gallery-58.jpeg',
       badge: 'Eco-Friendly & Recycled',
       tint: 'bg-[#1f1622]/75',
       categoryKey: 'gifting',
@@ -114,7 +114,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       title: 'Antimicrobial Medical Scrubs, Lab Coats & Clinic Wear',
       subtitle: '4-Way Stretch • Breathable • Fluid-Resistant',
       description: 'Engineered for doctors, nurses, and clinics across the UAE & GCC — soft 4-way stretch antimicrobial fabrics that stay crisp, comfortable, and colorfast through industrial laundering.',
-      image: '/images/efzee/health-1.png',
+      image: '/images/gallery/gallery-37.jpeg',
       badge: 'Antimicrobial & ISO Certified',
       tint: 'bg-[#0f1f28]/75',
       categoryKey: 'healthcare',
@@ -129,7 +129,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
       title: 'Custom Sublimation Jerseys & Live 3D Design Studio',
       subtitle: 'Dri-Fit Micro-Mesh • Unlimited Colors • No Minimums',
       description: 'Design team jerseys, corporate marathon tees, and branded activewear online with our live Design Studio — featuring zero-fade full sublimation, DTF prints, and rapid 48-72h turnaround.',
-      image: '/images/efzee/sportswear-1.png',
+      image: '/images/gallery/gallery-02.jpeg',
       badge: 'Live Design Studio',
       tint: 'bg-[#1a1426]/75',
       categoryKey: 'sportswear',
@@ -187,17 +187,17 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
 
   return (
     <section className="relative bg-gradient-to-b from-slate-50 via-white to-[#f8f9fb] text-slate-900 border-b border-slate-200/80 pt-4 pb-10 lg:pt-6 lg:pb-12 overflow-hidden">
-      
+
       {/* Background ambient lighting */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none animate-float-slow" />
       <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-amber-500/5 rounded-full blur-3xl pointer-events-none animate-float-slow" style={{ animationDelay: '-6s' }} />
 
       <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* ============================================================== */}
         {/* BAHARNANI-STYLE EXPANDING HORIZONTAL ACCORDION SLIDER           */}
         {/* ============================================================== */}
-        <div 
+        <div
           className="relative w-full h-[480px] sm:h-[560px] lg:h-[620px] flex gap-1.5 sm:gap-3.5 lg:gap-4 select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => {
@@ -214,55 +214,57 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
                 onMouseEnter={() => handleSlideEnter(idx)}
                 onMouseLeave={handleSlideLeave}
                 onClick={() => handleSlideClick(idx)}
-                className={`relative rounded-2xl sm:rounded-3xl overflow-hidden transition-[flex,width,max-width] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                  isActive
+                className={`relative rounded-2xl sm:rounded-3xl overflow-hidden transition-[flex,width,max-width] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${isActive
                     ? 'flex-[4] sm:flex-[4] lg:flex-[5] shadow-2xl ring-1 ring-slate-200'
                     : 'w-10 sm:w-16 md:w-20 lg:w-28 flex-shrink-0 cursor-pointer hover:brightness-105 border border-slate-200/90 shadow-md bg-white'
-                }`}
+                  }`}
               >
                 {/* Background Image */}
                 <img
                   src={slide.image}
                   alt={slide.title}
-                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 pointer-events-none ${
-                    isActive 
-                      ? 'scale-105 filter brightness-95' 
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 pointer-events-none ${isActive
+                      ? 'scale-105 filter brightness-95'
                       : 'filter brightness-90 opacity-35'
-                  }`}
+                    }`}
                   loading="eager"
                 />
 
                 {/* Inactive State: Light Frosted Tint + Vertical Title + Number */}
-                <div 
-                  className={`absolute inset-0 bg-white/70 backdrop-blur-[2px] flex flex-col justify-between items-center py-4 sm:py-6 px-0.5 sm:px-1 transition-opacity duration-300 pointer-events-none ${
-                    isActive ? 'opacity-0' : 'opacity-100'
-                  }`}
+                <div
+                  className={`absolute inset-0 bg-white/70 backdrop-blur-[2px] flex flex-col justify-between items-center py-4 sm:py-6 px-0.5 sm:px-1 transition-opacity duration-300 pointer-events-none ${isActive ? 'opacity-0' : 'opacity-100'
+                    }`}
                 >
                   {/* Top Accent Dot */}
                   <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-500" />
 
                   {/* Centered Rotated Vertical Title */}
                   <div className="flex-1 flex items-center justify-center my-auto">
-                    <span className="writing-mode-vertical text-slate-900 font-bold text-[10px] sm:text-xs md:text-sm lg:text-[15px] tracking-wider sm:tracking-[0.2em] uppercase whitespace-nowrap">
+                    <span
+                      style={{ fontFamily: 'var(--font-heading), sans-serif' }}
+                      className="writing-mode-vertical text-slate-900 font-semibold text-[11px] sm:text-xs md:text-sm lg:text-[16px] tracking-wider sm:tracking-[0.2em] uppercase whitespace-nowrap"
+                    >
                       {slide.verticalTitle}
                     </span>
                   </div>
 
                   {/* Bottom Number */}
                   <div className="select-none pointer-events-none">
-                    <span className="text-slate-400 font-black font-mono text-lg sm:text-2xl md:text-3xl lg:text-4xl tracking-tighter">
+                    <span
+                      style={{ fontFamily: 'var(--font-heading), sans-serif' }}
+                      className="text-slate-500 font-normal text-xl sm:text-2xl md:text-3xl lg:text-[38px] tracking-wider leading-none"
+                    >
                       {slide.number}
                     </span>
                   </div>
                 </div>
 
                 {/* Active State: Rich Content, Gradient, Tags, Title, Description, Round Arrow Button (Smooth Continuous Cross-fade) */}
-                <div 
-                  className={`absolute inset-0 w-full h-full bg-gradient-to-t from-black/95 via-black/55 to-black/15 p-4 sm:p-6 lg:p-12 flex flex-col justify-between transition-all duration-400 ease-out ${
-                    isActive 
-                      ? 'opacity-100 pointer-events-auto scale-100 z-10' 
+                <div
+                  className={`absolute inset-0 w-full h-full bg-gradient-to-t from-black/95 via-black/55 to-black/15 p-4 sm:p-6 lg:p-12 flex flex-col justify-between transition-all duration-400 ease-out ${isActive
+                      ? 'opacity-100 pointer-events-auto scale-100 z-10'
                       : 'opacity-0 pointer-events-none scale-[0.98] z-0'
-                  }`}
+                    }`}
                 >
                   {/* Top Row: Category Badge & Slide Progress Controls (Overlaid on Image) */}
                   <div className="flex items-center justify-between gap-2">
@@ -281,18 +283,20 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
                               e.stopPropagation();
                               handleSlideClick(sIdx);
                             }}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              activeSlide === sIdx 
-                                ? 'w-4 sm:w-6 bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]' 
+                            className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === sIdx
+                                ? 'w-4 sm:w-6 bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]'
                                 : 'w-1.5 sm:w-2 bg-white/40 hover:bg-white/80'
-                            }`}
+                              }`}
                             aria-label={`Go to slide ${s.number}`}
                           />
                         ))}
                       </div>
 
-                      <span className="text-[9px] sm:text-[10px] font-mono text-white/80 font-bold ml-0.5">
-                        {slide.number} / 04
+                      <span
+                        style={{ fontFamily: 'var(--font-heading), sans-serif' }}
+                        className="text-[10px] sm:text-xs text-white/90 font-normal tracking-wider ml-0.5"
+                      >
+                        {slide.number} / 0{slides.length}
                       </span>
 
                       <button
@@ -310,7 +314,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
 
                   {/* Bottom Content Area */}
                   <div className="space-y-2 sm:space-y-3.5 max-w-2xl">
-                    
+
                     {/* Category Tag with Amber Accent Line */}
                     <div className="flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-400">
                       <span className="w-5 sm:w-7 h-[2px] bg-amber-400 shrink-0" />
@@ -330,7 +334,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
                     {/* Feature Highlights Pills */}
                     <div className="hidden sm:flex items-center gap-2 pt-1 flex-wrap">
                       {slide.highlights.map((item, hIdx) => (
-                        <div 
+                        <div
                           key={hIdx}
                           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-medium text-slate-200 chip-hover"
                         >
@@ -342,7 +346,7 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
 
                     {/* Action Triggers (Baharnani Circle Arrow Button + Quote Trigger) */}
                     <div className="pt-1.5 sm:pt-3 flex items-center gap-2 sm:gap-4">
-                      
+
                       {/* Circular Arrow Button (Exact Baharnani Feature) */}
                       <button
                         onClick={(e) => {
@@ -430,7 +434,10 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
                 {stat.icon}
               </div>
               <div className="min-w-0">
-                <p className={`font-sans text-xl sm:text-2xl font-extrabold tracking-tight leading-tight ${stat.valueColor}`}>
+                <p
+                  style={{ fontFamily: 'var(--font-heading), sans-serif' }}
+                  className={`text-2xl sm:text-[28px] font-normal uppercase tracking-wide leading-tight ${stat.valueColor}`}
+                >
                   {stat.value}
                 </p>
                 <p className="font-sans text-[11px] font-semibold text-slate-500 tracking-wide mt-0.5 truncate">
