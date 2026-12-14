@@ -78,10 +78,6 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                     <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                     <span>EFZEE Fashion Tailoring LLC • Uniform Studio 81</span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200 text-[11px] font-medium">
-                    <MapPin className="w-3 h-3 text-amber-400" />
-                    Ajman &amp; Dubai
-                  </span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl lg:text-[38px] font-semibold text-white tracking-tight leading-[1.15]">
@@ -92,22 +88,6 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
                   Our showroom at Fashion Mart, Industrial Area 1, Ajman is designed for hands-on uniform development. Meet our consultants, review fabric options, finalize fits, and align designs with your brand and operational requirements — all in one place.
                 </p>
-
-                {/* 3 Facility Pillars */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
-                  <div className="flex items-center gap-2.5 text-slate-100 bg-white/5 px-3.5 py-3 rounded-2xl border border-white/10 backdrop-blur-sm">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="font-medium">Free Physical Swatch Ring</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-slate-100 bg-white/5 px-3.5 py-3 rounded-2xl border border-white/10 backdrop-blur-sm">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="font-medium">2h Fast Digital Proofing</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-slate-100 bg-white/5 px-3.5 py-3 rounded-2xl border border-white/10 backdrop-blur-sm">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="font-medium">48h Doorstep Courier</span>
-                  </div>
-                </div>
               </div>
 
               {/* Right Column: Instant Concierge Action Console (5 cols) */}
@@ -225,7 +205,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                   <span>Corporate Desk</span>
                 </div>
                 <p className="text-slate-200 font-medium truncate">admin@efzeefashion.com</p>
-                <p className="text-slate-400 text-[11px]">Mon – Sat • 8:00 AM – 7:30 PM</p>
+                <p className="text-slate-400 text-[11px]">Mon–Fri 8am–6pm • Sat till 2pm</p>
               </div>
 
               <div className="sm:col-span-2 p-3 rounded-2xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
@@ -240,72 +220,73 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
           {/* Right Directory Columns + Service Strip (Span 7 on lg) */}
           <div className="lg:col-span-7 space-y-8">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
-              {/* Col 1: Custom Apparel & Knits */}
+              {/* Col 1: Uniform Categories */}
               <div className="space-y-3.5">
                 <div className="flex items-center gap-1.5 pb-2 border-b border-white/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   <h4 className="text-[11px] font-bold font-mono uppercase tracking-wider text-amber-300">
-                    Custom Apparel
+                    Uniform Categories
                   </h4>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-300">
-                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Personalized Corporate Polos</a></li>
-                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Premium Winter Jackets</a></li>
-                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Sublimation Sportswear</a></li>
-                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Tailored Corporate Blazers</a></li>
-                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">School Uniforms &amp; PE Kits</a></li>
-                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">3D &amp; Rubberized Prints</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Polo Shirts</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Sublimation Jersey</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Industrial Wear</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Formal Wear</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Jackets</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">PPE &amp; Safety</a></li>
                 </ul>
               </div>
 
-              {/* Col 2: Safety & Technical Uniforms */}
+              {/* Col 2: Sector Solutions */}
               <div className="space-y-3.5">
                 <div className="flex items-center gap-1.5 pb-2 border-b border-white/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   <h4 className="text-[11px] font-bold font-mono uppercase tracking-wider text-amber-300">
-                    Workwear &amp; Sectors
+                    Sector Solutions
                   </h4>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-300">
-                  <li><a href="#industries" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Industrial Workwear &amp; Coveralls</a></li>
-                  <li><a href="#industries" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Logistics &amp; Delivery Uniforms</a></li>
-                  <li><a href="#industries" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Healthcare &amp; Medical Scrubs</a></li>
-                  <li><a href="#industries" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Hospitality &amp; F&amp;B Uniforms</a></li>
-                  <li><a href="#industries" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Security &amp; Facility Uniforms</a></li>
-                  <li><a href="#industries" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Eco-Friendly Recycled Options</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Hospitality &amp; F&amp;B</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Workwear &amp; Industrial</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">School Uniforms</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Healthcare &amp; Scrubs</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Sportswear</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Corporate Gifts</a></li>
                 </ul>
               </div>
 
-              {/* Col 3: Corporate Gifts & VIP Swag */}
+              {/* Col 3: Design & Procurement */}
               <div className="space-y-3.5">
                 <div className="flex items-center gap-1.5 pb-2 border-b border-white/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   <h4 className="text-[11px] font-bold font-mono uppercase tracking-wider text-amber-300">
-                    Corporate Gifts
+                    Design &amp; Orders
                   </h4>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-300">
-                  <li><a href="#gifting" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Executive Onboarding Boxes</a></li>
-                  <li><a href="#gifting" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Promotional Merchandise</a></li>
-                  <li><a href="#gifting" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Eco-Friendly ESG Kits</a></li>
-                  <li><a href="#gifting" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Corporate Event Swag</a></li>
-                  <li><a href="#gifting" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Recycled Cotton Tote Bags</a></li>
+                  <li><Link href="/design" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Custom Design Studio</Link></li>
+                  <li><a href="#quote" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Instant Cost Estimator</a></li>
+                  <li><a href="#catalog" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Projects Handled</a></li>
+                  <li><Link href="/gallery" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Product Gallery</Link></li>
+                  <li><a href="#customizer" className="link-glide hover:text-amber-300 transition-colors block py-0.5">MOQ 100 Pieces</a></li>
                 </ul>
               </div>
 
-              {/* Col 4: Branding & Production */}
+              {/* Col 4: Print & Embroidery */}
               <div className="space-y-3.5">
                 <div className="flex items-center gap-1.5 pb-2 border-b border-white/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   <h4 className="text-[11px] font-bold font-mono uppercase tracking-wider text-amber-300">
-                    Branding &amp; Store
+                    Print &amp; Branding
                   </h4>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-300">
-                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Precision Embroidery</a></li>
-                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">3D &amp; Rubberized Printing</a></li>
-                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Sublimation &amp; Screen Printing</a></li>
+                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">24-Head Tajima Embroidery</a></li>
+                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Automatic Silkscreen</a></li>
+                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Digital Sublimation</a></li>
                   <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">Direct-To-Film (DTF)</a></li>
+                  <li><a href="#factory" className="link-glide hover:text-amber-300 transition-colors block py-0.5">360° Fiber Laser Etching</a></li>
                 </ul>
               </div>
             </div>
@@ -315,7 +296,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
               <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
                 <Truck className="w-4 h-4 text-amber-400 shrink-0" />
                 <div>
-                  <p className="text-xs font-semibold text-white">48h GCC Courier</p>
+                  <p className="text-xs font-semibold text-white">Delivery across UAE &amp; GCC</p>
                   <p className="text-[10px] text-slate-400">UAE, KSA, Qatar &amp; Kuwait</p>
                 </div>
               </div>

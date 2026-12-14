@@ -10,7 +10,6 @@ import QuoteBuilder from '@/components/QuoteBuilder';
 import ProductCatalog from '@/components/ProductCatalog';
 import LiveCustomizer from '@/components/LiveCustomizer';
 import ManufacturingCapabilities from '@/components/ManufacturingCapabilities';
-import IndustrySolutions from '@/components/IndustrySolutions';
 import Testimonials from '@/components/Testimonials';
 import Footer from '@/components/Footer';
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
@@ -86,11 +85,6 @@ export default function Home() {
 
           {/* 7. In-House Factory Tour & Machine Lineup (Times Clothing + EFZEE) */}
           <ManufacturingCapabilities />
-
-          {/* 8. Industry & Sector Uniform Solutions (Klothon Inspired) */}
-          <IndustrySolutions
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
 
           {/* 10. Verified Procurement Reviews & Testimonials */}
           <Testimonials />

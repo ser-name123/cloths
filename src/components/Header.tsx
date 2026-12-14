@@ -95,19 +95,19 @@ export default function Header({ currentCurrency = 'AED', onCurrencyChange, onOp
       <div className="w-full bg-amber-50/90 text-slate-700 text-[11px] py-2 border-b border-amber-200/70">
         <div className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
-          {/* Left: Live Factory Status & Standards */}
+          {/* Left: Procurement & Turnaround Highlights */}
           <div className="flex items-center gap-4 sm:gap-6 overflow-hidden">
             <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Ajman Showroom &amp; Production Active
+              Direct Factory Pricing • MOQ 100 pcs
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 text-slate-700 font-medium shrink-0">
               <Truck className="w-3.5 h-3.5 text-amber-600" />
-              30,000+ Garments Monthly Capacity
+              48–72h Express UAE &amp; GCC Delivery
             </span>
-            <span className="hidden lg:inline-flex items-center gap-1 text-slate-500 shrink-0">
+            <span className="hidden lg:inline-flex items-center gap-1 text-slate-600 shrink-0">
               <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
-              35+ Years of Uniform Excellence
+              Free Digital Mockup Proof Before Production
             </span>
           </div>
 
@@ -123,7 +123,7 @@ export default function Header({ currentCurrency = 'AED', onCurrencyChange, onOp
               <span>WhatsApp: +971 52 295 4810</span>
             </a>
             <span className="text-slate-300 hidden sm:inline">|</span>
-            <span className="text-slate-600 font-mono text-[10px] hidden sm:inline">Showroom #1, Fashion Mart, Ajman • HO: CBD Building, Dubai</span>
+            <span className="text-slate-600 font-mono text-[10px] hidden sm:inline">Mon–Fri 8am–6pm • Sat till 2pm GST</span>
           </div>
 
         </div>

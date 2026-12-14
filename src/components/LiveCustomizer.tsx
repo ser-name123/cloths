@@ -16,6 +16,9 @@ import {
   Clock,
   ShieldCheck,
   Wand2,
+  Upload,
+  Hash,
+  FileText,
 } from 'lucide-react';
 
 interface LiveCustomizerProps {
@@ -38,34 +41,41 @@ const PREVIEW_SIDES = [
   { id: 'left', label: 'Left', src: '/images/blanks/tee-left.png' },
 ] as const;
 
-const STUDIO_STEPS = [
+const DESIGN_PROCESS_STEPS = [
   {
     step: '01',
-    title: 'Select Base Product & Color',
-    desc: 'Choose from 10+ corporate, polo, workwear, scrub & jersey blanks with live fabric color tinting.',
+    title: 'Choose your Product',
+    desc: 'Pick from corporate polos, t-shirts, workwear, medical scrubs, or sportswear.',
     icon: Shirt,
-    accent: 'text-amber-600 bg-amber-50 border-amber-200/80',
+    accent: 'text-amber-400 bg-amber-500/15 border-amber-400/30',
   },
   {
     step: '02',
-    title: '100+ Google Fonts & Logo Upload',
-    desc: 'Add curved or straight text with outline stroke, or upload PNG/SVG logos with masks, flip & blend.',
-    icon: Type,
-    accent: 'text-sky-600 bg-sky-50 border-sky-200/80',
+    title: 'Customize your own Design',
+    desc: 'Select garment colors, add custom text, and style Front, Back & Sleeve views.',
+    icon: Wand2,
+    accent: 'text-sky-400 bg-sky-500/15 border-sky-400/30',
   },
   {
     step: '03',
-    title: '4-Side Views & Smart Print Guides',
-    desc: 'Align Front, Back, Left & Right sleeves using 12"×16" print-safe boxes, center-snap & drag-resize.',
-    icon: Grid,
-    accent: 'text-emerald-600 bg-emerald-50 border-emerald-200/80',
+    title: 'Upload your brand logo',
+    desc: 'Drop your PNG, SVG, or vector logo and position it cleanly on your uniform.',
+    icon: Upload,
+    accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-400/30',
   },
   {
     step: '04',
-    title: 'XS–3XL Sizes, Material & Checkout',
-    desc: 'Configure exact XS–3XL quantities, pick material grade, add delivery notes & order or download PNG.',
-    icon: ShoppingBag,
-    accent: 'text-violet-600 bg-violet-50 border-violet-200/80',
+    title: 'Choose your Quantity',
+    desc: 'Specify your XS–3XL size breakdown and order volume (MOQ: 100 pieces).',
+    icon: Hash,
+    accent: 'text-violet-400 bg-violet-500/15 border-violet-400/30',
+  },
+  {
+    step: '05',
+    title: 'Get your Quote',
+    desc: 'Receive fast B2B pricing and a complimentary digital mockup proof before production.',
+    icon: FileText,
+    accent: 'text-rose-400 bg-rose-500/15 border-rose-400/30',
   },
 ];
 
@@ -226,32 +236,53 @@ export default function LiveCustomizer({ onOpenQuoteModal }: LiveCustomizerProps
             </div>
           </div>
 
-          {/* Right 7 Cols: 4-Step Workflow + Pro Studio Specifications */}
+          {/* Right 7 Cols: Design Process Bullet List + Pro Studio Specifications */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-5">
-            {/* 4-Step Guide Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {STUDIO_STEPS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.step}
-                    className="group p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-amber-400/60 hover:bg-white/[0.07] hover:-translate-y-0.5 transition-all duration-200 flex flex-col gap-3"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className={`w-10 h-10 rounded-xl border ${item.accent} flex items-center justify-center group-hover:scale-105 transition-transform`}>
+            {/* Design Process Bullet Points with Icons */}
+            <div className="p-5 sm:p-7 rounded-2xl bg-white/[0.04] border border-white/10 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+                <div>
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+                    5-Step Design Process
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mt-0.5">
+                    How Customizing Works
+                  </h3>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-xs font-bold text-amber-300">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Note: MOQ 100 pieces</span>
+                </span>
+              </div>
+
+              <ul className="space-y-3">
+                {DESIGN_PROCESS_STEPS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={item.step}
+                      className="group flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-amber-400/60 hover:bg-white/[0.06] transition-all"
+                    >
+                      <div className={`w-10 h-10 rounded-xl border ${item.accent} flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform`}>
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-extrabold text-slate-300 group-hover:bg-amber-400/20 group-hover:text-amber-300 transition-colors">
-                        STEP {item.step}
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-sm sm:text-base font-bold text-white">{item.title}</h3>
-                      <p className="text-xs text-slate-300 leading-relaxed mt-1">{item.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[10px] font-mono font-bold text-amber-400">
+                            {item.step}
+                          </span>
+                          <h4 className="text-sm sm:text-base font-bold text-white">
+                            {item.title}
+                          </h4>
+                        </div>
+                        <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
             {/* Technical Specs & Artwork Guidelines Card */}
@@ -286,7 +317,7 @@ export default function LiveCustomizer({ onOpenQuoteModal }: LiveCustomizerProps
                 <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-white">Print &amp; Stitch</p>
+                    <p className="text-xs font-bold text-white">Print &amp; Embroidery</p>
                     <p className="text-[11px] text-slate-300 mt-0.5">
                       DTF Full-Color, 3D Embroidery, Sublimation &amp; Screen.
                     </p>
@@ -296,9 +327,9 @@ export default function LiveCustomizer({ onOpenQuoteModal }: LiveCustomizerProps
                 <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-2.5">
                   <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs font-bold text-white">Dispatch &amp; MOQ</p>
+                    <p className="text-xs font-bold text-white">MOQ &amp; Dispatch</p>
                     <p className="text-[11px] text-slate-300 mt-0.5">
-                      No minimum in Studio • 48–72h UAE &amp; GCC Express.
+                      Minimum MOQ 100 pcs. Express delivery across UAE &amp; GCC.
                     </p>
                   </div>
                 </div>

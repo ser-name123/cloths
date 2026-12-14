@@ -3,20 +3,43 @@
 import React, { useState } from 'react';
 import { MANUFACTURING_STEPS } from '@/data/mockData';
 import AnimatedCounter from './AnimatedCounter';
-import { 
-  Factory, 
-  Layers, 
-  Scissors, 
-  Sparkles, 
-  ShieldCheck, 
-  Truck, 
+import {
+  Factory,
+  Layers,
+  Scissors,
+  Sparkles,
+  ShieldCheck,
+  Truck,
   CheckCircle2,
   MapPin,
   ArrowRight
 } from 'lucide-react';
 
+const WHY_CHOOSE_PILLARS = [
+  {
+    step: '01',
+    title: '35+ Years of Industry Experience',
+    icon: 'Layers',
+  },
+  {
+    step: '02',
+    title: 'Trusted by Leading Corporates Across UAE & GCC',
+    icon: 'ShieldCheck',
+  },
+  {
+    step: '03',
+    title: 'Delivery Commitment',
+    icon: 'Truck',
+  },
+  {
+    step: '04',
+    title: 'QC Checked',
+    icon: 'CheckCircle2',
+  },
+];
+
 export default function ManufacturingCapabilities() {
-  const [activeStep, setActiveStep] = useState<string>(MANUFACTURING_STEPS[0]?.step ?? '01');
+  const [activeStep, setActiveStep] = useState<string>('01');
 
   const iconMap: Record<string, React.ReactNode> = {
     Layers: <Layers className="w-4 h-4 text-amber-700" />,
@@ -29,7 +52,7 @@ export default function ManufacturingCapabilities() {
   return (
     <section id="factory" className="scroll-mt-24 sm:scroll-mt-28 py-20 bg-white border-b border-slate-200/80">
       <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
-        
+
         {/* Header */}
         <div className="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200/80">
           <div className="space-y-2 max-w-xl">
@@ -69,8 +92,8 @@ export default function ManufacturingCapabilities() {
               {/* Top Studio Product Stage */}
               <div className="relative flex-1 bg-white flex items-center justify-center p-6 sm:p-8 overflow-hidden">
                 <img
-                  src="/images/gallery/gallery-04.jpeg"
-                  alt="Uniform Studio 81 Technical Performance Polo"
+                  src="/images/gallery/gallery-15.jpeg"
+                  alt="Uniform Studio 81 Industrial & Corporate Uniforms"
                   className="w-full h-full max-h-[290px] object-contain group-hover:scale-105 transition-transform duration-700"
                 />
 
@@ -96,7 +119,7 @@ export default function ManufacturingCapabilities() {
                     From Fabric Swatch to GCC Doorstep Delivery
                   </h3>
                   <p className="text-xs text-slate-300 leading-relaxed max-w-md">
-                    Every sector uniform is patterned, embroidered, and quality-checked in-house across our UAE facilities.
+                    Every uniform is patterned, branded and quality-checked in-house during all the stages of production.
                   </p>
                 </div>
 
@@ -110,8 +133,8 @@ export default function ManufacturingCapabilities() {
                     <span className="text-[10px] text-slate-300">Monthly Units</span>
                   </div>
                   <div className="rounded-xl bg-white/10 backdrop-blur-md px-3 py-2 border border-white/10">
-                    <span className="block text-sm font-bold text-emerald-300 font-mono">5 Steps</span>
-                    <span className="text-[10px] text-slate-300">QC Workflow</span>
+                    <span className="block text-sm font-bold text-emerald-300 font-mono">100%</span>
+                    <span className="text-[10px] text-slate-300">QC Checked</span>
                   </div>
                 </div>
               </div>
@@ -126,63 +149,44 @@ export default function ManufacturingCapabilities() {
               aria-hidden="true"
             />
 
-            <div className="space-y-3.5">
-              {MANUFACTURING_STEPS.map((step) => {
+            <div className="space-y-4 my-auto">
+              {WHY_CHOOSE_PILLARS.map((step) => {
                 const isActive = activeStep === step.step;
                 return (
                   <div
                     key={step.step}
                     onMouseEnter={() => setActiveStep(step.step)}
                     onClick={() => setActiveStep(step.step)}
-                    className={`relative flex items-start gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                      isActive
+                    className={`relative flex items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl border transition-all duration-300 cursor-pointer ${isActive
                         ? 'bg-gradient-to-r from-amber-50/80 via-white to-white border-amber-400 shadow-lg shadow-amber-500/10'
                         : 'bg-[#fcfcfd] border-slate-200/90 hover:border-amber-300 hover:bg-white hover:shadow-md'
-                    }`}
+                      }`}
                   >
                     {/* Step Number Circle */}
                     <div
-                      className={`relative z-10 shrink-0 w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-mono transition-all duration-300 border ${
-                        isActive
+                      className={`relative z-10 shrink-0 w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-mono transition-all duration-300 border ${isActive
                           ? 'bg-slate-900 text-amber-400 border-slate-900 shadow-md scale-105'
                           : 'bg-white text-slate-700 border-slate-200 shadow-2xs'
-                      }`}
+                        }`}
                     >
-                      <span className="text-[9px] uppercase tracking-widest opacity-75 leading-none">
-                        Step
-                      </span>
-                      <span className="text-sm font-bold leading-tight mt-0.5">
+                      <span className="text-sm font-bold leading-none">
                         {step.step}
                       </span>
                     </div>
 
-                    {/* Step Content */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="p-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                            {iconMap[step.icon]}
-                          </span>
-                          <h3 className="text-sm sm:text-base font-bold text-slate-900">
-                            {step.title}
-                          </h3>
-                        </div>
-
-                        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                          Audited Standard
-                        </span>
-                      </div>
-
-                      <p className="text-xs sm:text-[13px] text-slate-600 mt-2 leading-relaxed">
-                        {step.description}
-                      </p>
+                    {/* Step Content (Clutter-free) */}
+                    <div className="flex-1 min-w-0 flex items-center gap-3">
+                      <span className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 shrink-0">
+                        {iconMap[step.icon] ?? <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                        {step.title}
+                      </h3>
                     </div>
 
                     <ArrowRight
-                      className={`hidden sm:block w-4 h-4 shrink-0 mt-1 transition-all duration-300 ${
-                        isActive ? 'text-amber-600 translate-x-0.5' : 'text-slate-300'
-                      }`}
+                      className={`hidden sm:block w-4 h-4 shrink-0 transition-all duration-300 ${isActive ? 'text-amber-600 translate-x-0.5' : 'text-slate-300'
+                        }`}
                     />
                   </div>
                 );
@@ -201,7 +205,7 @@ export default function ManufacturingCapabilities() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5 shadow-2xs interactive-card spotlight-card hover:border-amber-400/80">
               <span className="text-slate-500 font-mono text-[10px] font-bold block uppercase">01 / Tajima Embroidery</span>
-              <p className="text-xs font-bold text-slate-900">15-Needle Multi-Head Units</p>
+              <p className="text-xs font-bold text-slate-900">24-Head Multi-Needle Units</p>
               <p className="text-[11px] text-slate-500">German Madeira colorfast threads resistant to 90°C industrial laundry.</p>
             </div>
 
@@ -213,7 +217,7 @@ export default function ManufacturingCapabilities() {
 
             <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5 shadow-2xs interactive-card spotlight-card hover:border-amber-400/80">
               <span className="text-slate-500 font-mono text-[10px] font-bold block uppercase">03 / Digital Sublimation</span>
-              <p className="text-xs font-bold text-slate-900">Mimaki Japanese Printers</p>
+              <p className="text-xs font-bold text-slate-900">Industrial Sublimation Printers</p>
               <p className="text-[11px] text-slate-500">Full garment zero-fade printing ideal for activewear, sportswear & PE kits.</p>
             </div>
 
