@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { MANUFACTURING_STEPS } from '@/data/mockData';
 import AnimatedCounter from './AnimatedCounter';
+import ExperienceBadge35 from './ExperienceBadge35';
 import {
   Factory,
   Layers,
@@ -75,11 +76,11 @@ export default function ManufacturingCapabilities() {
               </span>
               <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Monthly Garments</span>
             </div>
-            <div className="flex-1 sm:flex-initial p-3 sm:p-3.5 rounded-2xl bg-[#fafbfc] border border-slate-200 text-center min-w-[100px] sm:min-w-[120px] shadow-2xs">
-              <span className="block text-lg sm:text-xl font-bold text-emerald-600 font-mono">
-                <AnimatedCounter target={35} suffix="+" />
+            <div className="flex-1 sm:flex-initial flex items-center justify-center gap-3.5 p-3 sm:px-5 sm:py-3 rounded-2xl bg-amber-50/70 border border-amber-200/90 shadow-xs">
+              <ExperienceBadge35 size="md" />
+              <span className="text-[11px] text-slate-700 uppercase tracking-wider font-bold leading-tight text-left">
+                Years<br />Experience
               </span>
-              <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Years Experience</span>
             </div>
           </div>
         </div>

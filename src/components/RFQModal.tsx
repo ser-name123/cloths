@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
@@ -239,15 +239,15 @@ export default function RFQModal({ isOpen, onClose, initialCategory, initialDeta
                 </button>
               </div>
 
-              <div className="flex items-center justify-center gap-3 pt-1 text-[11px] text-slate-400">
+              <div className="flex items-center justify-center gap-3 pt-1 text-[11px] text-slate-500">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                  Confidential RFQ
+                  100% Confidential RFQ
                 </span>
-                <span>â€¢</span>
+                <span>&bull;</span>
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-slate-500" />
-                  Avg Response: Under 2 Hours
+                  <Clock className="w-3 h-3 text-amber-600" />
+                  Direct Factory Response: Under 2 Hours
                 </span>
               </div>
             </form>

@@ -5,11 +5,11 @@ import { Currency } from '@/types';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import ClientTrustMarquee from '@/components/ClientTrustMarquee';
-import CoreServices from '@/components/CoreServices';
 import QuoteBuilder from '@/components/QuoteBuilder';
 import ProductCatalog from '@/components/ProductCatalog';
 import LiveCustomizer from '@/components/LiveCustomizer';
 import ManufacturingCapabilities from '@/components/ManufacturingCapabilities';
+import KeyStatistics from '@/components/KeyStatistics';
 import Testimonials from '@/components/Testimonials';
 import Footer from '@/components/Footer';
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton';
@@ -38,77 +38,80 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900 overflow-x-clip w-full">
-        {/* Real-time Theme Scroll Progress Line */}
-        <ScrollProgressBar />
+      {/* Real-time Theme Scroll Progress Line */}
+      <ScrollProgressBar />
 
-        {/* Global Scroll Animation Observer */}
-        <ScrollObserver />
+      {/* Global Scroll Animation Observer */}
+      <ScrollObserver />
 
-        {/* Global Navigation */}
-        <Header
-          currentCurrency={currentCurrency}
-          onCurrencyChange={setCurrentCurrency}
-          onOpenQuoteModal={handleOpenQuoteModal}
-        />
+      {/* Global Navigation */}
+      <Header
+        currentCurrency={currentCurrency}
+        onCurrencyChange={setCurrentCurrency}
+        onOpenQuoteModal={handleOpenQuoteModal}
+      />
 
-        {/* Main Page Flow */}
-        <main className="flex-1">
-          {/* 1. Baharnani-Style Luxury Accordion Hero Showcase */}
-          <Hero
-            currentCurrency={currentCurrency}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
-          {/* 2. UAE & GCC Client Trust Marquee + Speed Guarantee */}
-          <ClientTrustMarquee />
-
-          {/* 2.5. Comprehensive In-House Manufacturing Services Breakdown */}
-          <CoreServices onOpenQuoteModal={handleOpenQuoteModal} />
-
-          {/* 4. Interactive Design Studio Showcase & Instructions */}
-          <LiveCustomizer
-            currentCurrency={currentCurrency}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
-          {/* 6. Interactive Instant Quote Calculator (Klothon + Merchlist Model) */}
-          <QuoteBuilder
-            currentCurrency={currentCurrency}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
-          {/* 7. Filterable Wholesale & On-Demand Catalog (with Direct Sample Buy) */}
-          <ProductCatalog
-            currentCurrency={currentCurrency}
-            onOpenQuoteModal={handleOpenQuoteModal}
-          />
-
-          {/* 7. In-House Factory Tour & Machine Lineup (Times Clothing + EFZEE) */}
-          <ManufacturingCapabilities />
-
-          {/* 10. Verified Procurement Reviews & Testimonials */}
-          <Testimonials />
-        </main>
-
-        {/* Global Footer (with E-Commerce Gateways & Trust Sitemaps) */}
-        <Footer onOpenQuoteModal={handleOpenQuoteModal} />
-
-        {/* Persistent Floating WhatsApp Help Trigger */}
-        <WhatsAppFloatingButton />
-
-        {/* Lead Capture RFQ Modal (Supabase Integrated) */}
-        <RFQModal
-          isOpen={isQuoteModalOpen}
-          onClose={handleCloseQuoteModal}
-          initialCategory={modalCategory}
-          initialDetails={modalDetails}
-        />
-
-        {/* Slide-over E-Commerce Wholesale & Sample Cart Drawer */}
-        <CartDrawer
+      {/* Main Page Flow */}
+      <main className="flex-1">
+        {/* 1. Baharnani-Style Luxury Accordion Hero Showcase */}
+        <Hero
           currentCurrency={currentCurrency}
           onOpenQuoteModal={handleOpenQuoteModal}
         />
-      </div>
+
+        {/* 2. UAE & GCC Client Trust Marquee + Speed Guarantee */}
+        <ClientTrustMarquee />
+
+        {/* 4. Interactive Design Studio Showcase & Instructions */}
+        <LiveCustomizer
+          currentCurrency={currentCurrency}
+          onOpenQuoteModal={handleOpenQuoteModal}
+        />
+
+        {/* 6. Interactive Instant Quote Calculator (Klothon + Merchlist Model) */}
+        <QuoteBuilder
+          currentCurrency={currentCurrency}
+          onOpenQuoteModal={handleOpenQuoteModal}
+        />
+
+        {/* 7. Filterable Wholesale & On-Demand Catalog (with Direct Sample Buy) */}
+        <ProductCatalog
+          currentCurrency={currentCurrency}
+          onOpenQuoteModal={handleOpenQuoteModal}
+        />
+
+        {/* 7. In-House Factory Tour & Machine Lineup (Times Clothing + EFZEE) */}
+        <ManufacturingCapabilities />
+
+        {/* 8. Key Statistics & Regional Footprint */}
+        <KeyStatistics />
+
+        {/* 8. Key Statistics & Regional Footprint */}
+        <KeyStatistics />
+
+        {/* 10. Verified Procurement Reviews & Testimonials */}
+        <Testimonials />
+      </main>
+
+      {/* Global Footer (with E-Commerce Gateways & Trust Sitemaps) */}
+      <Footer onOpenQuoteModal={handleOpenQuoteModal} />
+
+      {/* Persistent Floating WhatsApp Help Trigger */}
+      <WhatsAppFloatingButton />
+
+      {/* Lead Capture RFQ Modal (Supabase Integrated) */}
+      <RFQModal
+        isOpen={isQuoteModalOpen}
+        onClose={handleCloseQuoteModal}
+        initialCategory={modalCategory}
+        initialDetails={modalDetails}
+      />
+
+      {/* Slide-over E-Commerce Wholesale & Sample Cart Drawer */}
+      <CartDrawer
+        currentCurrency={currentCurrency}
+        onOpenQuoteModal={handleOpenQuoteModal}
+      />
+    </div>
   );
 }

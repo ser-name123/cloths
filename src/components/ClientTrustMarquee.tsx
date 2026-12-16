@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { CLIENT_LOGOS } from '@/data/mockData';
-import { ShieldCheck, Truck, Clock } from 'lucide-react';
+import { ShieldCheck, Truck, Clock, Building2, ChevronDown, ChevronUp } from 'lucide-react';
 
 export default function ClientTrustMarquee() {
+  const [showAllClients, setShowAllClients] = useState(false);
   // Multiply logos to create an unbroken seamless infinite loop
   const duplicatedLogos = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
@@ -60,6 +61,40 @@ export default function ClientTrustMarquee() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* More Clients CTA Button & Expandable Client Grid */}
+      <div className="relative max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 mt-6 text-center">
+        <button
+          type="button"
+          onClick={() => setShowAllClients((prev) => !prev)}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-lg transition-all cursor-pointer"
+        >
+          <Building2 className="w-3.5 h-3.5" />
+          <span>{showAllClients ? 'Hide Full Client List' : `View More Clients (${CLIENT_LOGOS.length}+)`}</span>
+          {showAllClients ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+        </button>
+
+        {showAllClients && (
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4 text-left">
+            {CLIENT_LOGOS.map((logo, idx) => (
+              <div
+                key={`all-client-${idx}`}
+                className="p-4 rounded-2xl bg-white/95 border border-white/20 shadow-md flex flex-col items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
+              >
+                <img
+                  src={logo.image}
+                  alt={logo.name}
+                  className="h-12 max-w-[140px] w-auto object-contain"
+                  loading="lazy"
+                />
+                <span className="text-[11px] font-semibold text-slate-700 text-center line-clamp-1">
+                  {logo.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Express Shipping Strip */}

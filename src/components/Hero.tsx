@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Currency } from '@/types';
+import ExperienceBadge35 from './ExperienceBadge35';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -326,20 +327,26 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
                       {slide.title}
                     </h2>
 
-                    {/* Descriptive Summary */}
-                    <p className="text-[11px] sm:text-xs lg:text-sm text-slate-300 leading-relaxed font-normal line-clamp-2 sm:line-clamp-none">
-                      {slide.description}
-                    </p>
-
-                    {/* Feature Highlights Pills */}
+                    {/* Feature Highlights Pills with Hover Tooltip */}
                     <div className="hidden sm:flex items-center gap-2 pt-1 flex-wrap">
                       {slide.highlights.map((item, hIdx) => (
                         <div
                           key={hIdx}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-medium text-slate-200 chip-hover"
+                          className="group/pill relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 hover:border-amber-400/60 hover:bg-white/15 text-[11px] font-medium text-slate-200 transition-all cursor-pointer"
                         >
                           <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
                           <span>{item}</span>
+
+                          {/* Hover Tooltip */}
+                          <div className="pointer-events-none opacity-0 group-hover/pill:opacity-100 translate-y-1 group-hover/pill:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 bottom-full mb-2.5 w-64 p-3 rounded-xl bg-slate-950/95 backdrop-blur-md border border-amber-400/30 shadow-2xl z-30">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1">
+                              {item}
+                            </p>
+                            <p className="text-[11px] text-slate-200 leading-relaxed font-normal">
+                              {slide.description}
+                            </p>
+                            <span className="absolute left-1/2 -translate-x-1/2 top-full w-2.5 h-2.5 -mt-1.5 rotate-45 bg-slate-950 border-r border-b border-amber-400/30" />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -396,14 +403,23 @@ export default function Hero({ currentCurrency, onOpenQuoteModal }: HeroProps) {
         {/* BOTTOM STATS MATRIX (Clean Light Editorial Metric Strip)        */}
         {/* ============================================================== */}
         <div className="mt-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden">
+          {/* Stat 1: Option 5 Badge Style 35+ Years (Highlighted) */}
+          <div className="group flex items-center gap-4 px-5 py-4 bg-gradient-to-r from-amber-50/95 via-amber-50/40 to-white hover:from-amber-100/80 transition-colors">
+            <ExperienceBadge35 size="md" className="group-hover:scale-105 transition-transform" />
+            <div className="min-w-0">
+              <p
+                style={{ fontFamily: 'var(--font-heading), sans-serif' }}
+                className="text-lg sm:text-xl font-semibold uppercase tracking-wide leading-tight text-slate-900"
+              >
+                Of Excellence
+              </p>
+              <p className="font-sans text-[11px] font-semibold text-amber-800 tracking-wide mt-0.5 truncate">
+                Uniform Industry Expertise
+              </p>
+            </div>
+          </div>
+
           {[
-            {
-              value: '35+ Years',
-              label: 'Uniform Industry Expertise',
-              icon: <ShieldCheck className="w-5 h-5 text-amber-600" />,
-              badgeBg: 'bg-amber-50 border-amber-200/80',
-              valueColor: 'text-slate-900',
-            },
             {
               value: '30,000+',
               label: 'Garments Monthly Capacity',

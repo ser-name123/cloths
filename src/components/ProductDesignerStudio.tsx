@@ -737,7 +737,7 @@ export default function ProductDesignerStudio() {
             className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5 text-amber-400" />
-            <span>Add to Cart • AED {totalPrice.toLocaleString()}</span>
+            <span>Add to Cart</span>
           </button>
         </div>
       </header>
@@ -809,9 +809,6 @@ export default function ProductDesignerStudio() {
                           {p.fabric}
                         </p>
                       </div>
-                      <span className={`text-xs font-mono font-bold shrink-0 ${selectedProductId === p.id ? 'text-amber-400' : 'text-slate-700'}`}>
-                        AED {p.priceAED}
-                      </span>
                     </button>
                   ))}
                 </div>

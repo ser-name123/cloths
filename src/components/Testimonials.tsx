@@ -111,7 +111,7 @@ export default function Testimonials() {
                       <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     </div>
                     <p className="text-xs text-amber-300 font-medium">
-                      {featured.role} <span className="text-slate-400">• {featured.company}</span>
+                      {featured.role}
                     </p>
                   </div>
                 </div>
@@ -151,11 +151,10 @@ export default function Testimonials() {
               <div
                 key={idx}
                 onClick={() => setFeaturedIdx(idx)}
-                className={`group relative bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer interactive-card spotlight-card border ${
-                  isSelected
+                className={`group relative bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 cursor-pointer interactive-card spotlight-card border ${isSelected
                     ? 'border-amber-400 shadow-lg shadow-amber-500/10 ring-1 ring-amber-400/30'
                     : 'border-slate-200/90 hover:border-amber-400/80 hover:shadow-xl shadow-2xs'
-                }`}
+                  }`}
               >
                 {/* Top Row: Stars & Quote Watermark */}
                 <div className="space-y-4">
@@ -180,11 +179,10 @@ export default function Testimonials() {
                 <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected
+                      className={`w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${isSelected
                           ? 'bg-slate-900 text-amber-400'
                           : 'bg-amber-500/10 text-amber-900 border border-amber-500/20 group-hover:bg-slate-900 group-hover:text-amber-400'
-                      }`}
+                        }`}
                     >
                       {getInitials(item.author)}
                     </div>
@@ -193,7 +191,6 @@ export default function Testimonials() {
                         <span className="truncate">{item.author}</span>
                       </h4>
                       <p className="text-[11px] text-amber-700 font-medium truncate">{item.role}</p>
-                      <p className="text-[10px] text-slate-400 font-mono truncate">{item.company}</p>
                     </div>
                   </div>
 
