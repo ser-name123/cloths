@@ -321,11 +321,31 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
       </div>
 
       {/* ============================================================== */}
-      {/* 3. CERTIFIED COMPLIANCE & STANDARDS                            */}
+      {/* 3. COMBINED PAYMENT GATEWAYS & SECURITY ACCREDITATIONS         */}
       {/* ============================================================== */}
-      <div className="border-t border-b border-white/10 bg-slate-900/50 py-5 px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-[1560px] mx-auto">
+      <div className="border-t border-b border-white/10 bg-slate-900/50 py-6 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-[1560px] mx-auto space-y-4">
+
+          {/* Row 1: Supported Payment Gateways */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-slate-300">
+              <CreditCard className="w-4 h-4 text-amber-400 shrink-0" />
+              <span className="font-semibold text-white">Supported UAE &amp; GCC Payment Gateways:</span>
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap justify-center text-xs">
+              <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-bold text-slate-100">Apple Pay</span>
+              <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-bold text-slate-100">VISA</span>
+              <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-bold text-slate-100">Mastercard</span>
+              <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-bold text-slate-100">AMEX</span>
+              <span className="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 font-bold text-emerald-300">tabby (4 Payments)</span>
+              <span className="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 font-bold text-amber-300">tamara (Split 4)</span>
+              <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-medium text-slate-300">B2B Wire / PO</span>
+            </div>
+          </div>
+
+          {/* Row 2: Certified Accreditations & Standards */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-3 border-t border-white/10">
             <div className="flex items-center gap-2 text-xs text-slate-300">
               <Award className="w-4 h-4 text-amber-400 shrink-0" />
               <span className="font-semibold text-white">Certified B2B Compliance &amp; Standards:</span>
@@ -334,7 +354,15 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
             <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-center text-xs text-slate-300 font-medium">
               <span className="flex items-center gap-1.5 hover:text-white transition-colors">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>ISO 9001:2015 Quality</span>
+              </span>
+              <span className="flex items-center gap-1.5 hover:text-white transition-colors">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Eco-Friendly &amp; Recycled</span>
+              </span>
+              <span className="flex items-center gap-1.5 hover:text-white transition-colors">
+                <Flame className="w-4 h-4 text-orange-400 shrink-0" />
+                <span>NFPA 2112 &amp; EN ISO 11612</span>
               </span>
               <span className="flex items-center gap-1.5 hover:text-white transition-colors">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
@@ -342,17 +370,19 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
               </span>
             </div>
           </div>
+
         </div>
       </div>
 
       {/* ============================================================== */}
-      {/* 4. BOTTOM ADDRESS, REGION & BACK TO TOP BAR                    */}
+      {/* 4. BOTTOM LEGAL, REGION & BACK TO TOP BAR                      */}
       {/* ============================================================== */}
       <div className="py-6 px-4 sm:px-6 lg:px-8 bg-black/40 text-slate-400 text-xs relative z-10">
         <div className="max-w-[1560px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
 
-          <div className="text-center md:text-left">
-            <p className="text-[11px] text-slate-300">
+          <div className="text-center md:text-left space-y-1">
+            <p className="text-slate-200 font-medium">Copyright © 2026 UNIFORM STUDIO 81 (EFZEE Fashion Tailoring LLC). All Rights Reserved.</p>
+            <p className="text-[11px] text-slate-400">
               Showroom #1, Fashion Mart, Industrial Area 1, Ajman, UAE • HO: CBD Building, Dubai, UAE
             </p>
           </div>
